@@ -8,6 +8,7 @@ import {
 
 // Valid services list to cross-check against manipulation
 const VALID_SERVICES = [
+  "Advisory Services",
   "Business Setup & Formation",
   "UAE Corporate Tax",
   "Statutory Audit & Assurance",
@@ -21,6 +22,7 @@ const VALID_SERVICES = [
   "Technology & Digital Finance",
   "Other Advisory Requirements",
   // Legacy & slug variants
+  "advisory-services",
   "UAE Corporate Tax (9%)",
   "UAE VAT Services (5%)",
   "Virtual CFO & Finance Advisory",
@@ -113,7 +115,7 @@ export async function POST(request: Request) {
     const resolvedService =
       service && VALID_SERVICES.includes(service)
         ? service
-        : "UAE Corporate Tax";
+        : "Advisory Services";
 
     // Consent check
     if (consent !== true && consent !== "true") {

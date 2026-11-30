@@ -20,7 +20,7 @@ import { ALL_FORM_SERVICES } from "@/data/formServices";
 
 export default function HeroSection() {
   const [currentStep, setCurrentStep] = useState<1 | 2 | 3>(1);
-  const [serviceType, setServiceType] = useState("UAE Corporate Tax");
+  const [serviceType, setServiceType] = useState("Advisory Services");
   const [formData, setFormData] = useState({
     name: "",
     companyName: "",
@@ -32,16 +32,7 @@ export default function HeroSection() {
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
-  const validateStep1 = () => {
-    if (!formData.name.trim() || formData.name.trim().length < 2) {
-      setErrorMsg("Please enter your full name.");
-      return false;
-    }
-    setErrorMsg("");
-    return true;
-  };
-
-  const validateStep2 = () => {
+  const validateContactStep = () => {
     const emailVal = formData.email.trim();
     const phoneVal = formData.phone.replace(/\D/g, "");
 
@@ -49,12 +40,12 @@ export default function HeroSection() {
     const hasValidPhone = Boolean(phoneVal.length >= 7);
 
     if (!hasValidEmail && !hasValidPhone) {
-      setErrorMsg("Please provide at least a valid email address or phone / WhatsApp number.");
+      setErrorMsg("Please provide at least a phone / WhatsApp number or email address.");
       return false;
     }
 
     if (emailVal && !hasValidEmail) {
-      setErrorMsg("Please enter a valid email address (or leave blank if using phone only).");
+      setErrorMsg("Please enter a valid email address.");
       return false;
     }
 
@@ -62,11 +53,21 @@ export default function HeroSection() {
     return true;
   };
 
+  const validateNameStep = () => {
+    if (!formData.name.trim() || formData.name.trim().length < 2) {
+      setErrorMsg("Please enter your name.");
+      return false;
+    }
+    setErrorMsg("");
+    return true;
+  };
+
   const handleNextStep = () => {
     if (currentStep === 1) {
-      if (validateStep1()) setCurrentStep(2);
+      setErrorMsg("");
+      setCurrentStep(2);
     } else if (currentStep === 2) {
-      if (validateStep2()) setCurrentStep(3);
+      if (validateContactStep()) setCurrentStep(3);
     }
   };
 
@@ -79,12 +80,12 @@ export default function HeroSection() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!validateStep1()) {
-      setCurrentStep(1);
+    if (!validateContactStep()) {
+      setCurrentStep(2);
       return;
     }
-    if (!validateStep2()) {
-      setCurrentStep(2);
+    if (!validateNameStep()) {
+      setCurrentStep(3);
       return;
     }
     setLoading(true);
@@ -237,25 +238,23 @@ export default function HeroSection() {
           id="consult-form"
           className="scroll-mt-20 lg:col-span-6 mt-4 lg:mt-0"
         >
-          <div className="relative rounded-2xl border border-border bg-white p-5 sm:p-8 lg:p-9 shadow-[0_24px_80px_rgba(35,63,91,0.10)]">
+          <div className="relative rounded-2xl border border-border bg-white p-4 sm:p-5 lg:p-6 shadow-[0_16px_50px_rgba(35,63,91,0.08)]">
             {submitted ? (
               <div
-                className="flex min-h-102.5 flex-col items-center justify-center text-center"
+                className="flex min-h-[280px] flex-col items-center justify-center text-center py-4"
                 role="status"
                 aria-live="polite"
               >
-                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--bg-mint)] text-[var(--brand-teal-dark)]">
-                  <CheckCircle2 size={32} />
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--bg-mint)] text-[var(--brand-teal-dark)]">
+                  <CheckCircle2 size={26} />
                 </div>
 
-                <h2 className="mt-6 text-2xl font-medium text-[var(--brand-navy)]">
+                <h2 className="mt-4 text-xl font-medium text-[var(--brand-navy)]">
                   Thank you for your interest.
                 </h2>
 
-                <p className="mt-3 max-w-sm text-sm leading-7 text-[var(--text-secondary)]">
-                  This form currently demonstrates the enquiry experience.
-                  Connect your submission endpoint before accepting live
-                  enquiries.
+                <p className="mt-2 max-w-sm text-xs sm:text-sm leading-6 text-[var(--text-secondary)]">
+                  Your request has been received. Our advisory team will reach out to you shortly.
                 </p>
 
                 <button
@@ -271,31 +270,28 @@ export default function HeroSection() {
                       message: "",
                     });
                   }}
-                  className="btn btn-secondary mt-7"
+                  className="btn btn-secondary mt-5 py-2 px-4 text-xs sm:text-sm"
                 >
                   Submit another enquiry
                 </button>
               </div>
             ) : (
               <>
-                <div className="mb-3">
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.13em] text-[var(--brand-teal-dark)]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--brand-teal)]" />
-                    Start a conversation
-                  </div>
-
-                  <h2 className="mt-1 text-2xl font-medium leading-tight tracking-[-0.03em] text-[var(--brand-navy)] sm:text-[28px]">
-                    Let&apos;s understand your business.
+                <div className="mb-2.5">
+                  <h2 className="text-xl sm:text-2xl font-serif text-[var(--brand-navy)] tracking-tight">
+                    {currentStep === 1 && "What do you need help with ?"}
+                    {currentStep === 2 && "How do we contact ?"}
+                    {currentStep === 3 && "Name"}
                   </h2>
                 </div>
 
-                {/* 3-Step Interactive Tab Bar (Exact Website Theme) */}
-                <div className="mb-5 border-b border-[var(--border-default)] pb-3">
+                {/* 3-Step Interactive Tab Bar (Compact) */}
+                <div className="mb-3.5 border-b border-[var(--border-default)] pb-2.5">
                   <div className="flex items-center justify-between gap-1">
                     {[
-                      { num: "01", label: "Name", step: 1 },
+                      { num: "01", label: "Help", step: 1 },
                       { num: "02", label: "Contact", step: 2 },
-                      { num: "03", label: "Service", step: 3 },
+                      { num: "03", label: "Name", step: 3 },
                     ].map((item, idx) => {
                       const isActive = currentStep === item.step;
                       const isCompleted = currentStep > item.step;
@@ -314,7 +310,7 @@ export default function HeroSection() {
                               if (item.step < currentStep) setCurrentStep(item.step as 1 | 2 | 3);
                             }}
                             disabled={item.step > currentStep}
-                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-mono transition-all ${
+                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-mono transition-all ${
                               isActive
                                 ? "bg-[var(--bg-mint)] text-[var(--brand-teal-dark)] border border-brand-teal/40 font-bold shadow-2xs"
                                 : isCompleted
@@ -336,21 +332,154 @@ export default function HeroSection() {
                 </div>
 
                 {errorMsg && (
-                  <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium flex items-center gap-2 animate-in fade-in duration-200">
+                  <div className="mb-3 p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium flex items-center gap-2 animate-in fade-in duration-200">
                     <Info className="w-4 h-4 text-red-600 shrink-0" />
                     <span>{errorMsg}</span>
                   </div>
                 )}
 
-                {/* TAB 1: NAME & OPTIONAL COMPANY */}
+                {/* TAB 1: SERVICE (What do you need help with ?) */}
                 {currentStep === 1 && (
-                  <div className="space-y-4 animate-in fade-in duration-200">
+                  <div className="space-y-3 animate-in fade-in duration-200">
+                    <div>
+                      <label
+                        htmlFor="serviceType"
+                        className="mb-1 block text-xs sm:text-sm font-medium text-[var(--brand-navy)]"
+                      >
+                        What do you need help with ?
+                      </label>
+
+                      <select
+                        id="serviceType"
+                        value={serviceType}
+                        onChange={(event) => setServiceType(event.target.value)}
+                        className="form-control cursor-pointer py-2 sm:py-2.5 text-sm"
+                      >
+                        {ALL_FORM_SERVICES.map((service) => (
+                          <option key={service.id} value={service.title}>
+                            {service.title}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contactMessage"
+                        className="mb-1 block text-xs sm:text-sm font-medium text-[var(--brand-navy)]"
+                      >
+                        How can we help? <span className="text-xs font-normal text-slate-500">(Optional)</span>
+                      </label>
+
+                      <textarea
+                        id="contactMessage"
+                        name="message"
+                        rows={2}
+                        placeholder="Briefly describe your requirements..."
+                        className="form-control resize-none py-2 px-3 text-sm"
+                        value={formData.message}
+                        onChange={(event) =>
+                          setFormData({
+                            ...formData,
+                            message: event.target.value,
+                          })
+                        }
+                      />
+                    </div>
+
+                    <div className="pt-1">
+                      <button
+                        type="button"
+                        onClick={handleNextStep}
+                        className="btn btn-primary w-full inline-flex items-center justify-center gap-2 py-2.5 sm:py-3 text-sm font-semibold"
+                      >
+                        <span>Continue</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {/* TAB 2: PHONE & EMAIL ONLY (No other texts) */}
+                {currentStep === 2 && (
+                  <div className="space-y-3 animate-in fade-in duration-200">
+                    <div>
+                      <label
+                        htmlFor="contactPhone"
+                        className="mb-1 block text-xs sm:text-sm font-medium text-[var(--brand-navy)]"
+                      >
+                        Phone / WhatsApp number
+                      </label>
+
+                      <input
+                        id="contactPhone"
+                        name="phone"
+                        autoComplete="tel"
+                        type="tel"
+                        placeholder="+971 50 000 0000"
+                        className="form-control py-2 sm:py-2.5 text-sm"
+                        value={formData.phone}
+                        onChange={(e) => {
+                          setFormData({ ...formData, phone: e.target.value });
+                          if (errorMsg) setErrorMsg("");
+                        }}
+                        autoFocus
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contactEmail"
+                        className="mb-1 block text-xs sm:text-sm font-medium text-[var(--brand-navy)]"
+                      >
+                        Email address
+                      </label>
+
+                      <input
+                        id="contactEmail"
+                        name="email"
+                        autoComplete="email"
+                        type="email"
+                        placeholder="you@company.com"
+                        className="form-control py-2 sm:py-2.5 text-sm"
+                        value={formData.email}
+                        onChange={(e) => {
+                          setFormData({ ...formData, email: e.target.value });
+                          if (errorMsg) setErrorMsg("");
+                        }}
+                      />
+                    </div>
+
+                    <div className="flex items-center gap-2.5 pt-1">
+                      <button
+                        type="button"
+                        onClick={handlePrevStep}
+                        className="btn btn-secondary px-4 py-2.5 sm:py-3 inline-flex items-center gap-1.5 text-sm"
+                      >
+                        <ArrowLeft className="w-4 h-4" />
+                        <span>Back</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleNextStep}
+                        className="btn btn-primary flex-1 inline-flex items-center justify-center gap-2 py-2.5 sm:py-3 text-sm font-semibold"
+                      >
+                        <span>Continue</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {/* TAB 3: NAME & COMPANY NAME (Optional) */}
+                {currentStep === 3 && (
+                  <form onSubmit={handleSubmit} className="space-y-3 animate-in fade-in duration-200">
                     <div>
                       <label
                         htmlFor="contactName"
-                        className="mb-1.5 block text-sm font-medium text-[var(--brand-navy)]"
+                        className="mb-1 block text-xs sm:text-sm font-medium text-[var(--brand-navy)]"
                       >
-                        Full name <span className="text-brand-teal font-bold">*</span>
+                        Full Name <span className="text-brand-teal font-bold">*</span>
                       </label>
 
                       <input
@@ -359,7 +488,7 @@ export default function HeroSection() {
                         autoComplete="name"
                         type="text"
                         placeholder="Your name"
-                        className="form-control"
+                        className="form-control py-2 sm:py-2.5 text-sm"
                         value={formData.name}
                         onChange={(e) => {
                           setFormData({ ...formData, name: e.target.value });
@@ -373,165 +502,27 @@ export default function HeroSection() {
                     <div>
                       <label
                         htmlFor="contactCompany"
-                        className="mb-1.5 block text-sm font-medium text-[var(--brand-navy)]"
+                        className="mb-1 block text-xs sm:text-sm font-medium text-[var(--brand-navy)]"
                       >
-                        Company name <span className="text-xs font-normal text-slate-500">(Optional)</span>
+                        Company Name <span className="text-xs font-normal text-slate-500">(Optional)</span>
                       </label>
 
                       <input
                         id="contactCompany"
                         name="companyName"
                         type="text"
-                        placeholder="e.g. Horizon LLC (or leave blank)"
-                        className="form-control"
+                        placeholder="Company name (Optional)"
+                        className="form-control py-2 sm:py-2.5 text-sm"
                         value={formData.companyName}
                         onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
                       />
                     </div>
 
-                    <div className="pt-2">
-                      <button
-                        type="button"
-                        onClick={handleNextStep}
-                        className="btn btn-primary w-full inline-flex items-center justify-center gap-2"
-                      >
-                        <span>Continue to Contact Info</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </div>
-                )}
-
-                {/* TAB 2: EMAIL OR NUMBER (Client rule: One is mandatory) */}
-                {currentStep === 2 && (
-                  <div className="space-y-4 animate-in fade-in duration-200">
-                    <div className="p-2.5 rounded-xl bg-[var(--bg-mint)] text-xs text-[var(--brand-teal-dark)] flex items-center gap-2">
-                      <Info className="w-4 h-4 text-brand-teal shrink-0" />
-                      <span>Please provide either email or phone (or both).</span>
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="contactEmail"
-                        className="mb-1.5 block text-sm font-medium text-[var(--brand-navy)]"
-                      >
-                        Email address
-                      </label>
-
-                      <input
-                        id="contactEmail"
-                        name="email"
-                        autoComplete="email"
-                        type="email"
-                        placeholder="you@company.com"
-                        className="form-control"
-                        value={formData.email}
-                        onChange={(e) => {
-                          setFormData({ ...formData, email: e.target.value });
-                          if (errorMsg) setErrorMsg("");
-                        }}
-                        autoFocus
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="contactPhone"
-                        className="mb-1.5 block text-sm font-medium text-[var(--brand-navy)]"
-                      >
-                        Phone / WhatsApp number
-                      </label>
-
-                      <input
-                        id="contactPhone"
-                        name="phone"
-                        autoComplete="tel"
-                        type="tel"
-                        placeholder="+971 50 000 0000"
-                        className="form-control"
-                        value={formData.phone}
-                        onChange={(e) => {
-                          setFormData({ ...formData, phone: e.target.value });
-                          if (errorMsg) setErrorMsg("");
-                        }}
-                      />
-                    </div>
-
-                    <div className="flex items-center gap-2.5 pt-2">
+                    <div className="flex items-center gap-2.5 pt-1">
                       <button
                         type="button"
                         onClick={handlePrevStep}
-                        className="btn btn-secondary px-4 inline-flex items-center gap-1.5"
-                      >
-                        <ArrowLeft className="w-4 h-4" />
-                        <span>Back</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={handleNextStep}
-                        className="btn btn-primary flex-1 inline-flex items-center justify-center gap-2"
-                      >
-                        <span>Continue to Service</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </div>
-                )}
-
-                {/* TAB 3: SERVICE LIST & DESCRIPTION (Client rule: Not mandatory) */}
-                {currentStep === 3 && (
-                  <form onSubmit={handleSubmit} className="space-y-4 animate-in fade-in duration-200">
-                    <div>
-                      <label
-                        htmlFor="serviceType"
-                        className="mb-1.5 block text-sm font-medium text-[var(--brand-navy)]"
-                      >
-                        Service required
-                      </label>
-
-                      <select
-                        id="serviceType"
-                        value={serviceType}
-                        onChange={(event) => setServiceType(event.target.value)}
-                        className="form-control cursor-pointer"
-                      >
-                        {ALL_FORM_SERVICES.map((service) => (
-                          <option key={service.id} value={service.title}>
-                            {service.title}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="contactMessage"
-                        className="mb-1.5 block text-sm font-medium text-[var(--brand-navy)]"
-                      >
-                        How can we help? <span className="text-xs font-normal text-slate-500">(Optional)</span>
-                      </label>
-
-                      <textarea
-                        id="contactMessage"
-                        name="message"
-                        rows={3}
-                        placeholder="Briefly describe your requirements..."
-                        className="form-control resize-none"
-                        value={formData.message}
-                        onChange={(event) =>
-                          setFormData({
-                            ...formData,
-                            message: event.target.value,
-                          })
-                        }
-                      />
-                    </div>
-
-                    <div className="flex items-center gap-2.5 pt-2">
-                      <button
-                        type="button"
-                        onClick={handlePrevStep}
-                        className="btn btn-secondary px-4 inline-flex items-center gap-1.5"
+                        className="btn btn-secondary px-4 py-2.5 sm:py-3 inline-flex items-center gap-1.5 text-sm"
                       >
                         <ArrowLeft className="w-4 h-4" />
                         <span>Back</span>
@@ -540,7 +531,7 @@ export default function HeroSection() {
                       <button
                         type="submit"
                         disabled={loading}
-                        className="group relative flex-1 inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-xl bg-brand-teal px-5 min-h-[50px] text-[15px] font-semibold text-white shadow-[0_6px_22px_rgba(54,167,131,0.3)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:shadow-[0_12px_28px_rgba(23,45,67,0.32)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] cursor-pointer disabled:opacity-70"
+                        className="group relative flex-1 inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl bg-brand-teal px-5 min-h-[44px] text-sm font-semibold text-white shadow-[0_4px_16px_rgba(54,167,131,0.28)] transition-all duration-300 hover:shadow-[0_8px_20px_rgba(23,45,67,0.28)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] cursor-pointer disabled:opacity-70"
                       >
                         <span
                           className="absolute inset-0 bg-[#172D43] transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] translate-y-full group-hover:translate-y-0 rounded-xl"
@@ -554,7 +545,7 @@ export default function HeroSection() {
                             </>
                           ) : (
                             <>
-                              <span>Request a Consultation</span>
+                              <span>Submit Request</span>
                               <span className="text-sm">↳</span>
                             </>
                           )}
@@ -563,15 +554,14 @@ export default function HeroSection() {
                     </div>
                   </form>
                 )}
-reader-optimized
-                <div className="mt-5 flex items-start gap-2.5 border-t border-border pt-4">
+
+                <div className="mt-3.5 flex items-center gap-2 border-t border-border pt-2.5 text-xs text-muted">
                   <LockKeyhole
-                    size={16}
-                    className="mt-0.5 shrink-0 text-brand-teal-dark"
+                    size={14}
+                    className="shrink-0 text-brand-teal-dark"
                   />
-                  <p className="text-xs leading-5 text-muted">
-                    Your details are handled securely and only for the purpose
-                    explained in our privacy policy.
+                  <p className="text-[11px] leading-tight text-muted">
+                    Strict NDA & AES-256 bank-grade confidentiality
                   </p>
                 </div>
               </>

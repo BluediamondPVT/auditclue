@@ -91,14 +91,14 @@ export const FORM_SERVICES: FormServiceItem[] = [
 ];
 
 export const OTHER_SERVICE_OPTION: FormServiceItem = {
-  id: "other",
-  title: "Other Advisory Requirements",
+  id: "advisory-services",
+  title: "Advisory Services",
   svcs: "Bespoke",
   desc: "Custom advisory and cross-border solutions",
   href: "/contact",
 };
 
 export const ALL_FORM_SERVICES: FormServiceItem[] = [
-  ...FORM_SERVICES,
   OTHER_SERVICE_OPTION,
+  ...FORM_SERVICES,
 ];

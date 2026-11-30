@@ -4,23 +4,10 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FlowText from "@/components/FlowText";
-import ContactForm from "@/components/ContactForm";
-import BookingCalendar from "@/components/BookingCalendar";
-import ContactHeroActions from "@/components/ContactHeroActions";
+import ContactIntakeTabs from "@/components/ContactIntakeTabs";
 import {
-  Phone,
-  Mail,
-  MessageSquare,
-  Clock,
-  ShieldCheck,
-  CheckCircle2,
-  ArrowUpRight,
-  // MapPin,
-  // Building2,
   Layers,
   Compass,
-  // Navigation,
-  // ExternalLink,
 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -105,221 +92,21 @@ export default function ContactPage() {
                 />
               </h1>
 
-              <p className="text-xs sm:text-sm text-[#475569] font-sans font-normal leading-relaxed max-w-2xl mb-3">
+              <p className="text-xs sm:text-sm text-[#475569] font-sans font-normal leading-relaxed max-w-2xl">
                 Receive practical, technology-enabled solutions for your audit,
                 accounting, corporate tax, VAT, finance, and compliance
                 requirements across Dubai and UAE Free Zones.
               </p>
-
-              {/* Quick Navigation Action Buttons (Scroll to Form / Booking Calendar) */}
-              <ContactHeroActions />
             </div>
           </div>
         </section>
 
         {/* ================================================================= */}
-        {/* 2. MAIN CONSULTATION SECTION: Form + Contact Information          */}
+        {/* 2. UNIFIED INTAKE & SCHEDULING HUB (2-Button Tab System)          */}
         {/* ================================================================= */}
-        <section id="consult-form" className="py-8 sm:py-12 lg:py-14 relative scroll-mt-24 lg:scroll-mt-28">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-              
-              {/* Left Column: Direct Communication Hub & Authority Quotes (5 Cols) */}
-              <div className="lg:col-span-5 space-y-10">
-                
-                {/* Contact Information & Channels */}
-                <div>
-                  <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#36A783] font-bold block mb-2">
-                    REACH OUT DIRECTLY
-                  </span>
-                  <h2 className="text-2xl sm:text-3xl font-serif text-[#071426] mb-6">
-                    Contact Information
-                  </h2>
-
-                  <div className="space-y-4">
-                    {/* Phone / Call Channel */}
-                    <a
-                      href="tel:+971547338583"
-                      className="group flex items-start gap-4 p-4 rounded-2xl bg-white border border-[#CBD5E1]/80 hover:border-[#36A783] hover:shadow-md transition-all"
-                    >
-                      <div className="w-11 h-11 rounded-xl bg-[#EAF4F0] text-[#216D56] flex items-center justify-center shrink-0 group-hover:bg-[#36A783] group-hover:text-white transition-colors">
-                        <Phone className="w-5 h-5" />
-                      </div>
-                      <div className="flex-1">
-                        <div className="text-xs font-mono font-medium text-[#64748B] uppercase tracking-wider mb-0.5">
-                          Phone / Direct Line
-                        </div>
-                        <div className="text-base sm:text-lg font-serif font-medium text-[#071426] group-hover:text-[#216D56] transition-colors">
-                          +971 54 733 8583
-                        </div>
-                        <div className="text-xs text-[#64748B] font-sans mt-0.5">
-                          Mon – Sat • 9:00 AM – 6:00 PM GST
-                        </div>
-                      </div>
-                    </a>
-
-                    {/* WhatsApp Channel (Quick Response Guaranteed) */}
-                    <a
-                      href="https://wa.me/971547338583"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex items-start gap-4 p-4 rounded-2xl bg-[#071426] text-white border border-white/10 hover:border-[#25D366]/60 hover:shadow-lg transition-all"
-                    >
-                      <div className="w-11 h-11 rounded-xl bg-[#25D366] text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                        <MessageSquare className="w-5 h-5 fill-current" />
-                      </div>
-                      <div className="flex-1">
-                        <div className="flex items-center justify-between mb-0.5">
-                          <span className="text-xs font-mono font-medium text-[#83D9BE] uppercase tracking-wider">
-                            WhatsApp Us
-                          </span>
-                          <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#C6F850] bg-white/10 px-2 py-0.5 rounded-full">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#25D366] animate-pulse" />
-                            Live Support
-                          </span>
-                        </div>
-                        <div className="text-base sm:text-lg font-serif font-medium text-white group-hover:text-[#83D9BE] transition-colors">
-                          +971 54 733 8583
-                        </div>
-                        <div className="text-xs text-[#CBD5E1] font-sans mt-0.5 flex items-center gap-1.5">
-                          <span>Quick response guaranteed within minutes</span>
-                          <ArrowUpRight className="w-3.5 h-3.5 text-[#25D366]" />
-                        </div>
-                      </div>
-                    </a>
-
-                    {/* Email Channel */}
-                    <a
-                      href="mailto:info@auditclue.com"
-                      className="group flex items-start gap-4 p-4 rounded-2xl bg-white border border-[#CBD5E1]/80 hover:border-[#36A783] hover:shadow-md transition-all"
-                    >
-                      <div className="w-11 h-11 rounded-xl bg-[#EAF4F0] text-[#216D56] flex items-center justify-center shrink-0 group-hover:bg-[#36A783] group-hover:text-white transition-colors">
-                        <Mail className="w-5 h-5" />
-                      </div>
-                      <div className="flex-1">
-                        <div className="text-xs font-mono font-medium text-[#64748B] uppercase tracking-wider mb-0.5">
-                          Formal Engagement Inquiries
-                        </div>
-                        <div className="text-base sm:text-lg font-serif font-medium text-[#071426] group-hover:text-[#216D56] transition-colors">
-                          info@auditclue.com
-                        </div>
-                        <div className="text-xs text-[#64748B] font-sans mt-0.5">
-                          Send RFPs, tender packs & financial statements
-                        </div>
-                      </div>
-                    </a>
-
-                    {/* Head Office Address (Hidden until physical office is finalized)
-                    <a
-                      href="#offices"
-                      className="group flex items-start gap-4 p-4 rounded-2xl bg-white border border-[#CBD5E1]/80 hover:border-[#36A783] hover:shadow-md transition-all"
-                    >
-                      <div className="w-11 h-11 rounded-xl bg-[#EAF4F0] text-[#216D56] flex items-center justify-center shrink-0 group-hover:bg-[#36A783] group-hover:text-white transition-colors">
-                        <MapPin className="w-5 h-5" />
-                      </div>
-                      <div className="flex-1">
-                        <div className="text-xs font-mono font-medium text-[#64748B] uppercase tracking-wider mb-0.5">
-                          Dubai Head Office
-                        </div>
-                        <div className="text-base font-serif font-medium text-[#071426] group-hover:text-[#216D56] transition-colors leading-snug">
-                          Boulevard Plaza Tower 1, Level 14
-                        </div>
-                        <div className="text-xs text-[#64748B] font-sans mt-0.5">
-                          Downtown Dubai / Business Bay, UAE
-                        </div>
-                      </div>
-                    </a>
-                    */}
-                  </div>
-                </div>
-
-                {/* Client's Exact Advisory Quote Banner */}
-                <div className="p-6 sm:p-7 rounded-2xl bg-white border-l-4 border-[#36A783] border-t border-r border-b border-[#CBD5E1]/70 shadow-sm">
-                  <div className="font-serif italic text-base sm:text-lg text-[#071426] leading-relaxed mb-4">
-                    &ldquo;Speak directly with a qualified advisor and receive
-                    practical solutions for your audit, accounting, tax,
-                    finance, and compliance requirements.&rdquo;
-                  </div>
-                  <div className="flex items-center justify-between pt-3 border-t border-[#E2E8F0]">
-                    <span className="font-mono text-xs font-bold text-[#216D56]">
-                      AUDITCLUE ADVISORY DESK
-                    </span>
-                    <span className="text-xs text-[#64748B] font-mono">
-                      Senior Partner Managed
-                    </span>
-                  </div>
-                </div>
-
-                {/* Social Proof: 350+ Businesses Served */}
-                <div className="p-6 rounded-2xl bg-white border border-[#CBD5E1]/80 flex items-center gap-5 shadow-sm">
-                  {/* Stacked Sleek Avatars */}
-                  <div className="flex -space-x-3 shrink-0">
-                    <div className="w-11 h-11 rounded-full bg-gradient-to-tr from-[#071426] to-[#233F5B] text-white flex items-center justify-center font-serif text-sm font-bold border-2 border-white shadow-xs">
-                      A
-                    </div>
-                    <div className="w-11 h-11 rounded-full bg-gradient-to-tr from-[#216D56] to-[#36A783] text-white flex items-center justify-center font-serif text-sm font-bold border-2 border-white shadow-xs">
-                      B
-                    </div>
-                    <div className="w-11 h-11 rounded-full bg-gradient-to-tr from-[#B48325] to-[#E5AB3A] text-white flex items-center justify-center font-serif text-sm font-bold border-2 border-white shadow-xs">
-                      C
-                    </div>
-                  </div>
-
-                  <div>
-                    <div className="text-xl sm:text-2xl font-serif font-bold text-[#071426] leading-tight">
-                      350+ Businesses Served
-                    </div>
-                    <div className="text-xs text-[#64748B] font-sans mt-0.5">
-                      Mainland SMEs, Free Zone entities & high-growth startups
-                    </div>
-                  </div>
-                </div>
-
-              </div>
-
-              {/* Right Column: The Interactive Luxury Consultation Form (7 Cols) */}
-              <div className="lg:col-span-7 space-y-4">
-                <ContactForm />
-
-                {/* Key Commitments Badges */}
-                <div className="pt-2 px-1 space-y-2.5">
-                  <div className="flex items-center gap-2.5 text-xs text-[#556980]">
-                    <CheckCircle2 className="w-4 h-4 text-[#36A783] shrink-0" />
-                    <span>Guaranteed 24-hour response on all consultation forms</span>
-                  </div>
-                  <div className="flex items-center gap-2.5 text-xs text-[#556980]">
-                    <ShieldCheck className="w-4 h-4 text-[#36A783] shrink-0" />
-                    <span>Strict NDA & bank-grade data confidentiality (AES-256)</span>
-                  </div>
-                  <div className="flex items-center gap-2.5 text-xs text-[#556980]">
-                    <Clock className="w-4 h-4 text-[#36A783] shrink-0" />
-                    <span>Itemized milestone proposals with zero hidden fees</span>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </section>
-
-        {/* ================================================================= */}
-        {/* 3. CALENDAR RESERVATION: Direct Senior Advisor Booking            */}
-        {/* ================================================================= */}
-        <section id="book-session" className="scroll-mt-28 py-16 sm:py-20 bg-gradient-to-b from-[#F8FAFC] via-[#EDF5F1]/40 to-[#F8FAFC] border-t border-[#E2E8F0] relative overflow-hidden">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-10">
-              <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#36A783] font-bold block mb-2">
-                SCHEDULE INSTANT CONSULTATION
-              </span>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif text-[#071426] mb-3">
-                Prefer a Dedicated Video or Phone Call?
-              </h2>
-              <p className="text-sm sm:text-base text-[#475569] font-sans">
-                Select your preferred date and time slot in Gulf Standard Time (GST • UTC+4). An invite with meeting credentials will be sent directly to your calendar.
-              </p>
-            </div>
-
-            <BookingCalendar />
+        <section className="py-6 sm:py-10 lg:py-12 relative">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <ContactIntakeTabs />
           </div>
         </section>
 

@@ -32,7 +32,7 @@ export default function ContactForm({ defaultService }: ContactFormProps = {}) {
     companyName: "",
     email: "",
     mobile: "",
-    service: defaultService || "UAE Corporate Tax",
+    service: defaultService || "Advisory Services",
     notes: "",
     consent: true,
     honeypot: "",
@@ -74,18 +74,8 @@ export default function ContactForm({ defaultService }: ContactFormProps = {}) {
     setTimeout(() => setCopiedRef(false), 2500);
   };
 
-  // Step 1 Validation
-  const validateStep1 = () => {
-    if (!formData.fullName.trim() || formData.fullName.trim().length < 2) {
-      setErrorMsg("Please enter your full name (minimum 2 characters).");
-      return false;
-    }
-    setErrorMsg("");
-    return true;
-  };
-
   // Step 2 Validation (Client rule: Either Email OR Phone number is mandatory)
-  const validateStep2 = () => {
+  const validateContactStep = () => {
     const emailVal = formData.email.trim();
     const phoneVal = formData.mobile.replace(/\D/g, "");
 
@@ -93,12 +83,12 @@ export default function ContactForm({ defaultService }: ContactFormProps = {}) {
     const hasValidPhone = Boolean(phoneVal.length >= 7);
 
     if (!hasValidEmail && !hasValidPhone) {
-      setErrorMsg("Please provide at least a valid email address OR mobile/WhatsApp number.");
+      setErrorMsg("Please provide at least a valid phone / WhatsApp number or email address.");
       return false;
     }
 
     if (emailVal && !hasValidEmail) {
-      setErrorMsg("Please enter a valid email address (or leave it blank if providing phone only).");
+      setErrorMsg("Please enter a valid email address.");
       return false;
     }
 
@@ -106,11 +96,22 @@ export default function ContactForm({ defaultService }: ContactFormProps = {}) {
     return true;
   };
 
+  // Step 3 Validation (Full Name is required)
+  const validateNameStep = () => {
+    if (!formData.fullName.trim() || formData.fullName.trim().length < 2) {
+      setErrorMsg("Please enter your full name.");
+      return false;
+    }
+    setErrorMsg("");
+    return true;
+  };
+
   const handleNextStep = () => {
     if (currentStep === 1) {
-      if (validateStep1()) setCurrentStep(2);
+      setErrorMsg("");
+      setCurrentStep(2);
     } else if (currentStep === 2) {
-      if (validateStep2()) setCurrentStep(3);
+      if (validateContactStep()) setCurrentStep(3);
     }
   };
 
@@ -124,12 +125,12 @@ export default function ContactForm({ defaultService }: ContactFormProps = {}) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!validateStep1()) {
-      setCurrentStep(1);
+    if (!validateContactStep()) {
+      setCurrentStep(2);
       return;
     }
-    if (!validateStep2()) {
-      setCurrentStep(2);
+    if (!validateNameStep()) {
+      setCurrentStep(3);
       return;
     }
 
@@ -309,30 +310,32 @@ export default function ContactForm({ defaultService }: ContactFormProps = {}) {
   // STATE 2: 3-STEP WEBSITE THEME INTAKE FORM
   // =========================================================================
   return (
-    <div className="bg-white rounded-3xl border border-[#CBD5E1]/80 p-6 sm:p-9 lg:p-11 shadow-xl relative overflow-hidden text-[#071426]">
+    <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#CBD5E1]/80 p-5 sm:p-7 lg:p-8 shadow-lg relative overflow-hidden text-[#071426]">
       {/* Top Header Bar */}
-      <div className="flex items-center justify-between pb-5 mb-5 border-b border-[#E2E8F0]">
+      <div className="flex items-center justify-between pb-3.5 mb-3.5 border-b border-[#E2E8F0]">
         <div>
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#36A783] font-bold block mb-1">
+          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#36A783] font-bold block mb-0.5">
             CONSULTATION INTAKE
           </span>
-          <h2 className="text-2xl sm:text-3xl font-serif text-[#071426]">
-            Request a Free Consultation
+          <h2 className="text-xl sm:text-2xl font-serif text-[#071426]">
+            {currentStep === 1 && "What do you need help with ?"}
+            {currentStep === 2 && "How do we contact ?"}
+            {currentStep === 3 && "Name"}
           </h2>
         </div>
-        <div className="hidden sm:inline-flex items-center gap-2 bg-[#EAF4F0] text-[#216D56] text-xs font-mono font-semibold px-3 py-1.5 rounded-full border border-[#36A783]/20">
-          <span className="w-2 h-2 rounded-full bg-[#36A783] animate-pulse" />
+        <div className="hidden sm:inline-flex items-center gap-1.5 bg-[#EAF4F0] text-[#216D56] text-xs font-mono font-semibold px-2.5 py-1 rounded-full border border-[#36A783]/20">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#36A783] animate-pulse" />
           <span>24h Response</span>
         </div>
       </div>
 
-      {/* 3-Step Interactive Tab Bar (Exact Website Theme) */}
-      <div className="mb-6">
+      {/* 3-Step Interactive Tab Bar (Compact) */}
+      <div className="mb-4">
         <div className="flex items-center justify-between gap-1 sm:gap-2">
           {[
-            { num: "01", label: "Your Name", icon: User, step: 1 },
-            { num: "02", label: "Contact Info", icon: Phone, step: 2 },
-            { num: "03", label: "Practice & Scope", icon: Briefcase, step: 3 },
+            { num: "01", label: "Help", icon: Briefcase, step: 1 },
+            { num: "02", label: "Contact", icon: Phone, step: 2 },
+            { num: "03", label: "Name", icon: User, step: 3 },
           ].map((item, idx) => {
             const isActive = currentStep === item.step;
             const isCompleted = currentStep > item.step;
@@ -351,7 +354,7 @@ export default function ContactForm({ defaultService }: ContactFormProps = {}) {
                     if (item.step < currentStep) setCurrentStep(item.step as 1 | 2 | 3);
                   }}
                   disabled={item.step > currentStep}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono transition-all ${
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono transition-all ${
                     isActive
                       ? "bg-[#EAF4F0] text-[#216D56] border border-[#36A783]/50 font-bold shadow-2xs"
                       : isCompleted
@@ -364,7 +367,7 @@ export default function ContactForm({ defaultService }: ContactFormProps = {}) {
                   ) : (
                     <span>{item.num}</span>
                   )}
-                  <span className="hidden sm:inline font-sans text-xs font-medium">
+                  <span className="font-sans text-xs font-medium">
                     {item.label}
                   </span>
                 </button>
@@ -374,21 +377,14 @@ export default function ContactForm({ defaultService }: ContactFormProps = {}) {
         </div>
       </div>
 
-      {/* Step Subtitle / Guide */}
-      <p className="text-xs sm:text-sm text-[#4A5D73] font-sans leading-relaxed mb-6">
-        {currentStep === 1 && "Step 1 of 3: Let's start with your details."}
-        {currentStep === 2 && "Step 2 of 3: How should our advisor reach you? (Email or Phone number)"}
-        {currentStep === 3 && "Step 3 of 3: Select your required practice and any specific details."}
-      </p>
-
       {errorMsg && (
-        <div className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-xs sm:text-sm text-red-700 font-medium flex items-center gap-2.5 animate-in fade-in duration-200">
+        <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs sm:text-sm text-red-700 font-medium flex items-center gap-2 animate-in fade-in duration-200">
           <Info className="w-4 h-4 text-red-600 shrink-0" />
           <span>{errorMsg}</span>
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form onSubmit={handleSubmit} className="space-y-4">
         {/* Anti-Spam Hidden Honeypot Field */}
         <div className="opacity-0 absolute -z-10 w-0 h-0 overflow-hidden pointer-events-none select-none" aria-hidden="true">
           <label htmlFor="website_url_hp">Leave this field blank</label>
@@ -404,143 +400,16 @@ export default function ContactForm({ defaultService }: ContactFormProps = {}) {
         </div>
 
         {/* ================================================================= */}
-        {/* TAB 1: NAME & OPTIONAL COMPANY                                    */}
+        {/* TAB 1: WHAT DO YOU NEED HELP WITH ?                               */}
         {/* ================================================================= */}
         {currentStep === 1 && (
-          <div className="space-y-5 animate-in fade-in duration-200">
-            <div>
-              <label
-                htmlFor="fullName"
-                className="block text-xs sm:text-sm font-medium text-[#071426] mb-2 font-sans"
-              >
-                Full Name <span className="text-[#36A783] font-bold">*</span>
-              </label>
-              <input
-                type="text"
-                id="fullName"
-                name="fullName"
-                value={formData.fullName}
-                onChange={handleChange}
-                placeholder="e.g. Tariq Mansoor"
-                autoFocus
-                required
-                className="w-full px-4 py-3.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-[#071426] placeholder-[#94A3B8] text-sm focus:outline-hidden focus:bg-white focus:border-[#36A783] focus:ring-2 focus:ring-[#36A783]/20 transition-all font-sans"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="companyName"
-                className="block text-xs sm:text-sm font-medium text-[#071426] mb-2 font-sans"
-              >
-                Company Name{" "}
-                <span className="text-[#64748B] text-xs font-normal">
-                  (Optional)
-                </span>
-              </label>
-              <input
-                type="text"
-                id="companyName"
-                name="companyName"
-                value={formData.companyName}
-                onChange={handleChange}
-                placeholder="e.g. Horizon Trading LLC (or leave blank)"
-                className="w-full px-4 py-3.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-[#071426] placeholder-[#94A3B8] text-sm focus:outline-hidden focus:bg-white focus:border-[#36A783] focus:ring-2 focus:ring-[#36A783]/20 transition-all font-sans"
-              />
-            </div>
-
-            <div className="pt-2">
-              <button
-                type="button"
-                onClick={handleNextStep}
-                className="group w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#216D56] hover:bg-[#1a5744] text-white text-sm font-semibold shadow-md hover:shadow-lg transition-all cursor-pointer"
-              >
-                <span>Continue to Contact Info</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* ================================================================= */}
-        {/* TAB 2: EMAIL OR NUMBER (Client Rule: One is mandatory)             */}
-        {/* ================================================================= */}
-        {currentStep === 2 && (
-          <div className="space-y-5 animate-in fade-in duration-200">
-            <div className="p-3 rounded-xl bg-[#EAF4F0] border border-[#36A783]/30 text-xs text-[#216D56] flex items-center gap-2">
-              <Info className="w-4 h-4 text-[#36A783] shrink-0" />
-              <span>Please provide at least one contact channel (Email or Phone/WhatsApp).</span>
-            </div>
-
-            <div>
-              <label
-                htmlFor="email"
-                className="block text-xs sm:text-sm font-medium text-[#071426] mb-2 font-sans"
-              >
-                Email Address
-              </label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                placeholder="you@company.com"
-                autoFocus
-                className="w-full px-4 py-3.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-[#071426] placeholder-[#94A3B8] text-sm focus:outline-hidden focus:bg-white focus:border-[#36A783] focus:ring-2 focus:ring-[#36A783]/20 transition-all font-sans"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="mobile"
-                className="block text-xs sm:text-sm font-medium text-[#071426] mb-2 font-sans"
-              >
-                Mobile / WhatsApp Number
-              </label>
-              <input
-                type="tel"
-                id="mobile"
-                name="mobile"
-                value={formData.mobile}
-                onChange={handleChange}
-                placeholder="+971 50 000 0000"
-                className="w-full px-4 py-3.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-[#071426] placeholder-[#94A3B8] text-sm focus:outline-hidden focus:bg-white focus:border-[#36A783] focus:ring-2 focus:ring-[#36A783]/20 transition-all font-sans"
-              />
-            </div>
-
-            <div className="flex items-center gap-3 pt-2">
-              <button
-                type="button"
-                onClick={handlePrevStep}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-3.5 rounded-xl border border-[#CBD5E1] text-[#475569] hover:bg-slate-50 text-sm font-semibold transition-colors cursor-pointer"
-              >
-                <ArrowLeft className="w-4 h-4" />
-                <span>Back</span>
-              </button>
-              <button
-                type="button"
-                onClick={handleNextStep}
-                className="group flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#216D56] hover:bg-[#1a5744] text-white text-sm font-semibold shadow-md hover:shadow-lg transition-all cursor-pointer"
-              >
-                <span>Continue to Service Scope</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* ================================================================= */}
-        {/* TAB 3: SERVICE LIST & DESCRIPTION (Client Rule: Not mandatory)     */}
-        {/* ================================================================= */}
-        {currentStep === 3 && (
-          <div className="space-y-5 animate-in fade-in duration-200">
+          <div className="space-y-3.5 animate-in fade-in duration-200">
             <div>
               <label
                 htmlFor="service"
-                className="block text-xs sm:text-sm font-medium text-[#071426] mb-2 font-sans"
+                className="block text-xs sm:text-sm font-medium text-[#071426] mb-1.5 font-sans"
               >
-                Required Advisory Practice
+                What do you need help with ?
               </label>
               <div className="relative">
                 <select
@@ -548,7 +417,7 @@ export default function ContactForm({ defaultService }: ContactFormProps = {}) {
                   name="service"
                   value={formData.service}
                   onChange={handleChange}
-                  className="w-full px-4 py-3.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-[#071426] text-sm focus:outline-hidden focus:bg-white focus:border-[#36A783] focus:ring-2 focus:ring-[#36A783]/20 transition-all font-sans appearance-none cursor-pointer"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-[#071426] text-sm focus:outline-hidden focus:bg-white focus:border-[#36A783] focus:ring-2 focus:ring-[#36A783]/20 transition-all font-sans appearance-none cursor-pointer"
                 >
                   {ALL_FORM_SERVICES.map((srv) => (
                     <option key={srv.id} value={srv.title}>
@@ -556,7 +425,7 @@ export default function ContactForm({ defaultService }: ContactFormProps = {}) {
                     </option>
                   ))}
                 </select>
-                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-[#64748B]">
+                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-[#64748B]">
                   <svg
                     className="w-4 h-4 fill-current"
                     viewBox="0 0 20 20"
@@ -571,7 +440,7 @@ export default function ContactForm({ defaultService }: ContactFormProps = {}) {
             <div>
               <label
                 htmlFor="notes"
-                className="block text-xs sm:text-sm font-medium text-[#071426] mb-2 font-sans"
+                className="block text-xs sm:text-sm font-medium text-[#071426] mb-1.5 font-sans"
               >
                 Brief Details or Statutory Deadlines{" "}
                 <span className="text-[#64748B] text-xs font-normal">
@@ -581,16 +450,138 @@ export default function ContactForm({ defaultService }: ContactFormProps = {}) {
               <textarea
                 id="notes"
                 name="notes"
-                rows={3}
+                rows={2}
                 value={formData.notes}
                 onChange={handleChange}
-                placeholder="Tell us about your business structure (Mainland DED or Free Zone), required service timeline, or questions..."
-                className="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-[#071426] placeholder-[#94A3B8] text-sm focus:outline-hidden focus:bg-white focus:border-[#36A783] focus:ring-2 focus:ring-[#36A783]/20 transition-all font-sans resize-none"
+                placeholder="Tell us about your business structure, timeline, or questions..."
+                className="w-full px-3.5 py-2 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-[#071426] placeholder-[#94A3B8] text-sm focus:outline-hidden focus:bg-white focus:border-[#36A783] focus:ring-2 focus:ring-[#36A783]/20 transition-all font-sans resize-none"
               />
             </div>
 
-            {/* Cloudflare Turnstile & Bot Shield Verification Pill */}
-            <div className="p-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] flex items-center justify-between gap-3">
+            <div className="pt-1">
+              <button
+                type="button"
+                onClick={handleNextStep}
+                className="group w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:py-3 rounded-xl bg-[#216D56] hover:bg-[#1a5744] text-white text-sm font-semibold shadow-md hover:shadow-lg transition-all cursor-pointer"
+              >
+                <span>Continue</span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* ================================================================= */}
+        {/* TAB 2: HOW DO WE CONTACT ? (Phone & Email Only - No other texts)  */}
+        {/* ================================================================= */}
+        {currentStep === 2 && (
+          <div className="space-y-3.5 animate-in fade-in duration-200">
+            <div>
+              <label
+                htmlFor="mobile"
+                className="block text-xs sm:text-sm font-medium text-[#071426] mb-1.5 font-sans"
+              >
+                Phone / WhatsApp Number
+              </label>
+              <input
+                type="tel"
+                id="mobile"
+                name="mobile"
+                value={formData.mobile}
+                onChange={handleChange}
+                placeholder="+971 50 000 0000"
+                autoFocus
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-[#071426] placeholder-[#94A3B8] text-sm focus:outline-hidden focus:bg-white focus:border-[#36A783] focus:ring-2 focus:ring-[#36A783]/20 transition-all font-sans"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="email"
+                className="block text-xs sm:text-sm font-medium text-[#071426] mb-1.5 font-sans"
+              >
+                Email Address
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                placeholder="you@company.com"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-[#071426] placeholder-[#94A3B8] text-sm focus:outline-hidden focus:bg-white focus:border-[#36A783] focus:ring-2 focus:ring-[#36A783]/20 transition-all font-sans"
+              />
+            </div>
+
+            <div className="flex items-center gap-2.5 pt-1">
+              <button
+                type="button"
+                onClick={handlePrevStep}
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-3 rounded-xl border border-[#CBD5E1] text-[#475569] hover:bg-slate-50 text-sm font-semibold transition-colors cursor-pointer"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                <span>Back</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleNextStep}
+                className="group flex-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:py-3 rounded-xl bg-[#216D56] hover:bg-[#1a5744] text-white text-sm font-semibold shadow-md hover:shadow-lg transition-all cursor-pointer"
+              >
+                <span>Continue</span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* ================================================================= */}
+        {/* TAB 3: NAME & COMPANY NAME (Optional)                             */}
+        {/* ================================================================= */}
+        {currentStep === 3 && (
+          <div className="space-y-3.5 animate-in fade-in duration-200">
+            <div>
+              <label
+                htmlFor="fullName"
+                className="block text-xs sm:text-sm font-medium text-[#071426] mb-1.5 font-sans"
+              >
+                Full Name <span className="text-[#36A783] font-bold">*</span>
+              </label>
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                value={formData.fullName}
+                onChange={handleChange}
+                placeholder="Your full name"
+                autoFocus
+                required
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-[#071426] placeholder-[#94A3B8] text-sm focus:outline-hidden focus:bg-white focus:border-[#36A783] focus:ring-2 focus:ring-[#36A783]/20 transition-all font-sans"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="companyName"
+                className="block text-xs sm:text-sm font-medium text-[#071426] mb-1.5 font-sans"
+              >
+                Company Name{" "}
+                <span className="text-[#64748B] text-xs font-normal">
+                  (Optional)
+                </span>
+              </label>
+              <input
+                type="text"
+                id="companyName"
+                name="companyName"
+                value={formData.companyName}
+                onChange={handleChange}
+                placeholder="Company name (Optional)"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-[#071426] placeholder-[#94A3B8] text-sm focus:outline-hidden focus:bg-white focus:border-[#36A783] focus:ring-2 focus:ring-[#36A783]/20 transition-all font-sans"
+              />
+            </div>
+
+            {/* Cloudflare Turnstile & Bot Shield Verification Pill (Compact) */}
+            <div className="p-2.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#36A783] shrink-0" />
                 <span className="text-xs text-[#64748B] font-sans">
@@ -603,14 +594,14 @@ export default function ContactForm({ defaultService }: ContactFormProps = {}) {
             </div>
 
             {/* Privacy Checkbox */}
-            <div className="flex items-start gap-2.5 pt-1">
+            <div className="flex items-start gap-2 pt-0.5">
               <input
                 type="checkbox"
                 id="consent"
                 name="consent"
                 checked={formData.consent}
                 onChange={handleChange}
-                className="mt-1 h-4 w-4 rounded-md border-[#CBD5E1] text-[#36A783] focus:ring-[#36A783] cursor-pointer"
+                className="mt-0.5 h-4 w-4 rounded-md border-[#CBD5E1] text-[#36A783] focus:ring-[#36A783] cursor-pointer"
               />
               <label htmlFor="consent" className="text-xs text-[#556980] font-sans leading-relaxed cursor-pointer select-none">
                 I consent to Auditclue storing my inquiry in accordance with the{" "}
@@ -621,16 +612,16 @@ export default function ContactForm({ defaultService }: ContactFormProps = {}) {
                 >
                   Privacy Policy
                 </Link>
-                . Your information will never be shared.
+                .
               </label>
             </div>
 
             {/* Submit & Back Buttons */}
-            <div className="flex items-center gap-3 pt-2">
+            <div className="flex items-center gap-2.5 pt-1">
               <button
                 type="button"
                 onClick={handlePrevStep}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-4 rounded-xl border border-[#CBD5E1] text-[#475569] hover:bg-slate-50 text-sm font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-3 rounded-xl border border-[#CBD5E1] text-[#475569] hover:bg-slate-50 text-sm font-semibold transition-colors cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Back</span>
@@ -639,22 +630,22 @@ export default function ContactForm({ defaultService }: ContactFormProps = {}) {
               <button
                 type="submit"
                 disabled={loading}
-                className="group/btn relative flex-1 inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-xl bg-[#C6F850] px-7 py-4 text-base font-bold text-[#071426] shadow-md hover:shadow-lg hover:shadow-[#C6F850]/20 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
+                className="group/btn relative flex-1 inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl bg-[#C6F850] px-5 py-2.5 sm:py-3 text-sm sm:text-base font-bold text-[#071426] shadow-md hover:shadow-lg hover:shadow-[#C6F850]/20 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
               >
                 <span
                   className="absolute inset-0 bg-[#FFFFFF] transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] translate-y-full group-hover/btn:translate-y-0 rounded-xl"
                   aria-hidden="true"
                 />
-                <span className="relative z-10 flex items-center gap-2 font-sans font-bold text-sm sm:text-base">
+                <span className="relative z-10 flex items-center gap-2 font-sans font-bold">
                   {loading ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin text-[#071426]" />
-                      <span>Transmitting to Advisor Desk...</span>
+                      <span>Transmitting...</span>
                     </>
                   ) : (
                     <>
-                      <span>Request Free Consultation</span>
-                      <span className="text-lg leading-none font-sans">↳</span>
+                      <span>Submit Request</span>
+                      <span className="text-base leading-none font-sans">↳</span>
                     </>
                   )}
                 </span>

@@ -5,6 +5,7 @@ import {
   Clock,
   Video,
   Phone,
+  Building2,
   CheckCircle2,
   ArrowRight,
   Globe2,
@@ -47,7 +48,7 @@ function getDubaiNow(): Date {
   );
 }
 
-// Helper to generate 5 Gulf business days starting from Today (if slots remain in GST)
+// Generate 5 Gulf business days starting from Today (if slots remain in GST)
 function getUpcomingBusinessDays(): {
   days: BusinessDay[];
   currentDubaiMinutes: number;
@@ -59,7 +60,6 @@ function getUpcomingBusinessDays(): {
   const currentDubaiMinutes = dubaiNow.getHours() * 60 + dubaiNow.getMinutes();
   const lastSlotMinutes = TIME_SLOTS[TIME_SLOTS.length - 1].minutesFromMidnight;
 
-  // Include Today (offset 0) if today is a business day and at least 1 slot is still 15+ mins away
   const canBookToday =
     dubaiNow.getDay() !== 0 && currentDubaiMinutes + 15 < lastSlotMinutes;
 
@@ -70,7 +70,7 @@ function getUpcomingBusinessDays(): {
     const d = new Date(dubaiNow);
     d.setDate(dubaiNow.getDate() + offset);
     const dayOfWeek = d.getDay();
-    // In UAE, business week is Mon-Sat (Sunday off)
+    // UAE business week: Mon-Sat (Sunday off)
     if (dayOfWeek !== 0) {
       days.push({
         dayName:
@@ -100,12 +100,12 @@ export default function BookingCalendar() {
   const [currentDubaiMinutes, setCurrentDubaiMinutes] = useState<number>(0);
   const [selectedDayIndex, setSelectedDayIndex] = useState(0);
   const [selectedSlot, setSelectedSlot] = useState(TIME_SLOTS[1].label);
-  const [meetingType, setMeetingType] = useState<"video" | "phone">("video");
+  const [meetingType, setMeetingType] = useState<"vc" | "call" | "in_person">("vc");
   const [clientName, setClientName] = useState("");
   const [companyName, setCompanyName] = useState("");
   const [clientEmail, setClientEmail] = useState("");
   const [clientPhone, setClientPhone] = useState("");
-  const [serviceNeeded, setServiceNeeded] = useState("UAE Corporate Tax");
+  const [serviceNeeded, setServiceNeeded] = useState("Advisory Services");
   const [formLoadTime, setFormLoadTime] = useState<number>(0);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
@@ -152,32 +152,35 @@ export default function BookingCalendar() {
     }
   };
 
+  const getMeetingLabel = () => {
+    if (meetingType === "vc") return "Video Call (Zoom / Teams)";
+    if (meetingType === "in_person") return "In-Person Meeting (Dubai Advisory Desk)";
+    return "Direct Phone Call";
+  };
+
   const handleBookingSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg("");
 
-    if (!clientName.trim() || !clientEmail.trim() || !clientPhone.trim()) {
-      setErrorMsg("Please fill in your name, phone number, and work email.");
+    if (!clientName.trim() || (!clientEmail.trim() && !clientPhone.trim())) {
+      setErrorMsg("Please provide your full name and at least a phone number or email.");
       return;
     }
 
     setLoading(true);
     try {
-      const channelLabel =
-        meetingType === "video"
-          ? "Video Session (Zoom/Teams)"
-          : "Direct Phone Call";
+      const channelLabel = getMeetingLabel();
 
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           fullName: clientName.trim(),
-          companyName: companyName.trim() || "Direct Appointment Booking",
+          companyName: companyName.trim() || `${clientName.trim()} (Direct Booking)`,
           email: clientEmail.trim(),
           mobile: clientPhone.trim(),
           service: serviceNeeded,
-          notes: `Scheduled Consultation Booking — Date: ${selectedDate.fullDate}, Slot: ${selectedSlot} (GST • UTC+4), Channel: ${channelLabel}`,
+          notes: `Scheduled Consultation Booking — Date: ${selectedDate.fullDate}, Slot: ${selectedSlot} (GST • UTC+4), Format: ${channelLabel}`,
           consent: true,
           formLoadTime: formLoadTime || Date.now() - 3000,
         }),
@@ -202,49 +205,49 @@ export default function BookingCalendar() {
   };
 
   const whatsAppBookingUrl = encodeURIComponent(
-    `Hello Auditclue Advisory, I scheduled a consultation via your website calendar:
+    `Hello Auditclue Advisory, I scheduled an appointment via your website:
 - Name: ${clientName}
-- Company/Email: ${clientEmail}
-- Phone: ${clientPhone}
-- Service: ${serviceNeeded}
+- Phone: ${clientPhone || "Provided on call"}
+- Email: ${clientEmail || "Not provided"}
+- Practice: ${serviceNeeded}
 - Date: ${selectedDate.fullDate}
-- Time: ${selectedSlot} (Gulf Standard Time, UTC+4)
-- Channel: ${meetingType === "video" ? "Video Call (Zoom/Teams)" : "Direct Phone Call"}
-Please confirm my advisor appointment.`
+- Time: ${selectedSlot} (GST • Dubai Time)
+- Format: ${getMeetingLabel()}
+Please confirm my appointment slot.`
   );
 
   return (
-    <div className="rounded-3xl bg-white border border-[#CBD5E1]/80 shadow-xl overflow-hidden text-[#071426]">
-      {/* Header Bar */}
-      <div className="bg-[#071426] text-white p-6 sm:p-7 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-[#36A783]/20 rounded-full blur-3xl pointer-events-none" />
+    <div className="rounded-2xl sm:rounded-3xl bg-white border border-[#CBD5E1]/80 shadow-lg overflow-hidden text-[#071426]">
+      {/* Header Bar (Compact) */}
+      <div className="bg-[#071426] text-white p-4 sm:p-5 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-48 h-48 bg-[#36A783]/20 rounded-full blur-2xl pointer-events-none" />
 
-        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div>
-            <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[#83D9BE] uppercase tracking-wider mb-1">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-[#83D9BE] uppercase tracking-wider mb-0.5">
               <Globe2 className="w-3.5 h-3.5 text-[#36A783]" />
               <span>GULF STANDARD TIME (GST • UTC+4)</span>
             </div>
-            <h3 className="text-xl sm:text-2xl font-serif font-bold text-white tracking-tight">
-              Schedule Advisor Video Session
+            <h3 className="text-lg sm:text-xl font-serif font-bold text-white tracking-tight">
+              Schedule Dedicated Video or Phone Call
             </h3>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/10 text-xs font-mono text-[#C6F850]">
-            <span className="w-2 h-2 rounded-full bg-[#25D366] animate-pulse" />
-            <span>Advisors Active in Dubai (GST)</span>
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/10 text-[11px] font-mono text-[#C6F850] self-start sm:self-auto">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#25D366] animate-pulse" />
+            <span>Advisors Active in Dubai</span>
           </div>
         </div>
       </div>
 
       {!isBooked ? (
-        <form onSubmit={handleBookingSubmit} className="p-6 sm:p-8 space-y-6">
-          {/* 1. Date Selection Pills */}
+        <form onSubmit={handleBookingSubmit} className="p-3.5 sm:p-6 space-y-3.5 sm:space-y-4">
+          {/* 1. Date Selection Pills (Compact 5 business days) */}
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-[#64748B] font-bold mb-2.5">
+            <label className="block text-xs font-mono uppercase tracking-wider text-[#64748B] font-bold mb-1.5">
               1. Select Date (Gulf Business Days)
             </label>
-            <div className="grid grid-cols-5 gap-2 sm:gap-3">
+            <div className="grid grid-cols-5 gap-1 sm:gap-2">
               {businessDays.map((d, idx) => {
                 const isSelected = selectedDayIndex === idx;
                 return (
@@ -252,16 +255,16 @@ Please confirm my advisor appointment.`
                     key={idx}
                     type="button"
                     onClick={() => handleSelectDay(idx)}
-                    className={`py-3 px-2 rounded-xl text-center border transition-all cursor-pointer ${
+                    className={`py-1.5 sm:py-2 px-1 rounded-xl text-center border transition-all cursor-pointer ${
                       isSelected
-                        ? "bg-[#216D56] text-white border-[#216D56] shadow-md font-bold"
+                        ? "bg-[#216D56] text-white border-[#216D56] shadow-sm font-bold"
                         : "bg-[#F8FAFC] text-[#071426] border-[#CBD5E1] hover:border-[#36A783] hover:bg-white"
                     }`}
                   >
-                    <div className="text-[11px] uppercase font-mono opacity-80">
+                    <div className="text-[9px] sm:text-[10px] uppercase font-mono opacity-80 truncate">
                       {d.dayName}
                     </div>
-                    <div className="text-sm sm:text-base font-serif font-bold mt-0.5">
+                    <div className="text-[11px] sm:text-sm font-serif font-bold mt-0.5 truncate">
                       {d.dateStr}
                     </div>
                   </button>
@@ -270,146 +273,121 @@ Please confirm my advisor appointment.`
             </div>
           </div>
 
-          {/* 2. GST Time Slot Selection */}
-          <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-[#64748B] font-bold mb-2.5">
-              2. Select Available Slot in GST (Dubai Time)
-            </label>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-              {TIME_SLOTS.map((slot, idx) => {
-                const disabled = isSlotDisabled(slot);
-                const isSelected = selectedSlot === slot.label && !disabled;
-                return (
-                  <button
-                    key={idx}
-                    type="button"
-                    disabled={disabled}
-                    onClick={() => setSelectedSlot(slot.label)}
-                    className={`py-2.5 px-3 rounded-xl text-xs font-mono flex items-center justify-center gap-2 border transition-all ${
-                      disabled
-                        ? "bg-slate-100 text-slate-400 border-slate-200 line-through cursor-not-allowed opacity-60"
-                        : isSelected
-                          ? "bg-[#36A783] text-white border-[#36A783] shadow-sm font-bold cursor-pointer"
-                          : "bg-[#F8FAFC] text-[#334155] border-[#CBD5E1] hover:border-[#36A783] hover:bg-white cursor-pointer"
-                    }`}
-                  >
-                    <Clock className="w-3.5 h-3.5" />
-                    <span>{slot.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* 3. Meeting Channel Selection */}
-          <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-[#64748B] font-bold mb-2.5">
-              3. Preferred Meeting Channel
-            </label>
-            <div className="grid grid-cols-2 gap-3">
-              <button
-                type="button"
-                onClick={() => setMeetingType("video")}
-                className={`p-3 rounded-xl flex items-center gap-3 border text-left transition-all cursor-pointer ${
-                  meetingType === "video"
-                    ? "bg-[#EAF4F0] border-[#36A783] text-[#216D56] font-bold shadow-xs"
-                    : "bg-[#F8FAFC] border-[#CBD5E1] text-[#334155] hover:bg-white"
-                }`}
-              >
-                <div className="w-8 h-8 rounded-lg bg-white border border-[#CBD5E1] flex items-center justify-center text-[#216D56] shrink-0">
-                  <Video className="w-4 h-4" />
-                </div>
-                <div>
-                  <div className="text-xs font-semibold">Video Session</div>
-                  <div className="text-[10px] text-[#64748B]">Zoom / Teams Link</div>
-                </div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setMeetingType("phone")}
-                className={`p-3 rounded-xl flex items-center gap-3 border text-left transition-all cursor-pointer ${
-                  meetingType === "phone"
-                    ? "bg-[#EAF4F0] border-[#36A783] text-[#216D56] font-bold shadow-xs"
-                    : "bg-[#F8FAFC] border-[#CBD5E1] text-[#334155] hover:bg-white"
-                }`}
-              >
-                <div className="w-8 h-8 rounded-lg bg-white border border-[#CBD5E1] flex items-center justify-center text-[#216D56] shrink-0">
-                  <Phone className="w-4 h-4" />
-                </div>
-                <div>
-                  <div className="text-xs font-semibold">Direct Phone Call</div>
-                  <div className="text-[10px] text-[#64748B]">UAE / International</div>
-                </div>
-              </button>
-            </div>
-          </div>
-
-          {/* 4. Contact Details Input */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          {/* 2. Simplified Dropdowns: Time & Meeting Channel (2 cols) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {/* Time Slot Dropdown */}
             <div>
-              <label className="block text-xs font-semibold text-[#071426] mb-1">
+              <label htmlFor="bookingTime" className="block text-xs font-semibold text-[#071426] mb-1 font-sans">
+                2. Select Time (Dubai GST) *
+              </label>
+              <div className="relative">
+                <select
+                  id="bookingTime"
+                  value={selectedSlot}
+                  onChange={(e) => setSelectedSlot(e.target.value)}
+                  className="w-full px-3 py-2.5 rounded-xl border border-[#CBD5E1] text-xs sm:text-sm bg-[#F8FAFC] focus:bg-white text-[#071426] focus:outline-hidden focus:border-[#36A783] cursor-pointer"
+                >
+                  {TIME_SLOTS.map((slot) => {
+                    const disabled = isSlotDisabled(slot);
+                    return (
+                      <option key={slot.label} value={slot.label} disabled={disabled}>
+                        {slot.label} {disabled ? "(Past / Closed)" : ""}
+                      </option>
+                    );
+                  })}
+                </select>
+              </div>
+            </div>
+
+            {/* Preferred Meeting Dropdown (Call / In Person / VC) */}
+            <div>
+              <label htmlFor="bookingChannel" className="block text-xs font-semibold text-[#071426] mb-1 font-sans">
+                3. Preferred Meeting Format *
+              </label>
+              <div className="relative">
+                <select
+                  id="bookingChannel"
+                  value={meetingType}
+                  onChange={(e) => setMeetingType(e.target.value as "vc" | "call" | "in_person")}
+                  className="w-full px-3 py-2.5 rounded-xl border border-[#CBD5E1] text-xs sm:text-sm bg-[#F8FAFC] focus:bg-white text-[#071426] focus:outline-hidden focus:border-[#36A783] cursor-pointer"
+                >
+                  <option value="vc">VC / Video Call (Zoom / Teams)</option>
+                  <option value="call">Phone Call (UAE / International)</option>
+                  <option value="in_person">In Person (Dubai Advisory Desk)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          {/* 3. Contact Details Inputs (Simplified 2-column grid) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div>
+              <label htmlFor="bookingName" className="block text-xs font-semibold text-[#071426] mb-1 font-sans">
                 Full Name *
               </label>
               <input
+                id="bookingName"
                 type="text"
                 required
                 value={clientName}
                 onChange={(e) => setClientName(e.target.value)}
-                placeholder="e.g. Tariq Al Mansoori"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-xs bg-white focus:outline-none focus:border-[#36A783]"
+                placeholder="Your name"
+                className="w-full px-3 py-2 rounded-xl border border-[#CBD5E1] text-xs sm:text-sm bg-[#F8FAFC] focus:bg-white focus:outline-hidden focus:border-[#36A783]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#071426] mb-1">
-                WhatsApp / Phone (with Country Code) *
+              <label htmlFor="bookingPhone" className="block text-xs font-semibold text-[#071426] mb-1 font-sans">
+                WhatsApp / Phone Number *
               </label>
               <input
+                id="bookingPhone"
                 type="tel"
                 required
                 value={clientPhone}
                 onChange={(e) => setClientPhone(e.target.value)}
-                placeholder="+971 50 ..."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-xs bg-white focus:outline-none focus:border-[#36A783]"
+                placeholder="+971 50 000 0000"
+                className="w-full px-3 py-2 rounded-xl border border-[#CBD5E1] text-xs sm:text-sm bg-[#F8FAFC] focus:bg-white focus:outline-hidden focus:border-[#36A783]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#071426] mb-1">
-                Work Email *
+              <label htmlFor="bookingEmail" className="block text-xs font-semibold text-[#071426] mb-1 font-sans">
+                Work Email Address
               </label>
               <input
+                id="bookingEmail"
                 type="email"
-                required
                 value={clientEmail}
                 onChange={(e) => setClientEmail(e.target.value)}
-                placeholder="you@company.ae"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-xs bg-white focus:outline-none focus:border-[#36A783]"
+                placeholder="you@company.com"
+                className="w-full px-3 py-2 rounded-xl border border-[#CBD5E1] text-xs sm:text-sm bg-[#F8FAFC] focus:bg-white focus:outline-hidden focus:border-[#36A783]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#071426] mb-1">
-                Company / Entity Name
+              <label htmlFor="bookingCompany" className="block text-xs font-semibold text-[#071426] mb-1 font-sans">
+                Company Name <span className="text-xs font-normal text-slate-500">(Optional)</span>
               </label>
               <input
+                id="bookingCompany"
                 type="text"
                 value={companyName}
                 onChange={(e) => setCompanyName(e.target.value)}
-                placeholder="e.g. Horizon Trading LLC"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-xs bg-white focus:outline-none focus:border-[#36A783]"
+                placeholder="Company name (Optional)"
+                className="w-full px-3 py-2 rounded-xl border border-[#CBD5E1] text-xs sm:text-sm bg-[#F8FAFC] focus:bg-white focus:outline-hidden focus:border-[#36A783]"
               />
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold text-[#071426] mb-1">
-                Required Advisory Practice *
+              <label htmlFor="bookingPractice" className="block text-xs font-semibold text-[#071426] mb-1 font-sans">
+                Required Advisory Practice
               </label>
               <select
+                id="bookingPractice"
                 value={serviceNeeded}
                 onChange={(e) => setServiceNeeded(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-xs bg-white text-[#071426] focus:outline-none focus:border-[#36A783] cursor-pointer"
+                className="w-full px-3 py-2 rounded-xl border border-[#CBD5E1] text-xs sm:text-sm bg-[#F8FAFC] focus:bg-white text-[#071426] focus:outline-hidden focus:border-[#36A783] cursor-pointer"
               >
                 {ALL_FORM_SERVICES.map((srv) => (
                   <option key={srv.id} value={srv.title}>
@@ -421,7 +399,7 @@ Please confirm my advisor appointment.`
           </div>
 
           {errorMsg && (
-            <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium">
+            <div className="p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium">
               {errorMsg}
             </div>
           )}
@@ -430,7 +408,7 @@ Please confirm my advisor appointment.`
           <button
             type="submit"
             disabled={loading}
-            className="w-full inline-flex items-center justify-center gap-2.5 bg-[#216D56] hover:bg-[#1a5744] disabled:opacity-60 text-white py-3.5 px-6 rounded-xl font-semibold text-sm transition-all shadow-md hover:shadow-lg cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 bg-[#216D56] hover:bg-[#1a5744] disabled:opacity-60 text-white py-2.5 sm:py-3 px-6 rounded-xl font-semibold text-sm transition-all shadow-md hover:shadow-lg cursor-pointer"
           >
             {loading ? (
               <>
@@ -447,13 +425,13 @@ Please confirm my advisor appointment.`
         </form>
       ) : (
         /* Confirmation Screen */
-        <div className="p-8 sm:p-10 text-center space-y-5">
-          <div className="w-16 h-16 rounded-full bg-[#EAF4F0] text-[#36A783] flex items-center justify-center mx-auto border-2 border-[#36A783]">
-            <CheckCircle2 className="w-9 h-9" />
+        <div className="p-6 sm:p-8 text-center space-y-4">
+          <div className="w-12 h-12 rounded-full bg-[#EAF4F0] text-[#36A783] flex items-center justify-center mx-auto border-2 border-[#36A783]">
+            <CheckCircle2 className="w-7 h-7" />
           </div>
 
           <div>
-            <h4 className="text-2xl font-serif font-bold text-[#071426] mb-2">
+            <h4 className="text-xl font-serif font-bold text-[#071426] mb-1">
               Appointment Scheduled in GST!
             </h4>
             <p className="text-xs sm:text-sm text-[#475569] max-w-md mx-auto leading-relaxed">
@@ -462,22 +440,22 @@ Please confirm my advisor appointment.`
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#CBD5E1] max-w-sm mx-auto text-left text-xs space-y-1.5 font-mono">
+          <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] max-w-sm mx-auto text-left text-xs space-y-1 font-mono">
             {referenceId && (
               <div><span className="text-[#64748B]">Reference ID:</span> <span className="font-bold text-[#216D56]">{referenceId}</span></div>
             )}
             <div><span className="text-[#64748B]">Practice:</span> {serviceNeeded}</div>
-            <div><span className="text-[#64748B]">Channel:</span> {meetingType === "video" ? "Video (Zoom/Teams)" : "Phone Call"}</div>
+            <div><span className="text-[#64748B]">Format:</span> {getMeetingLabel()}</div>
             <div><span className="text-[#64748B]">Time Zone:</span> Gulf Standard Time (UTC+4)</div>
-            <div><span className="text-[#64748B]">Send Invites To:</span> {clientEmail}</div>
+            {clientEmail && <div><span className="text-[#64748B]">Send Invites To:</span> {clientEmail}</div>}
           </div>
 
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-2.5">
             <a
               href={`https://wa.me/971547338583?text=${whatsAppBookingUrl}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold text-xs px-5 py-3 rounded-xl transition-all shadow-sm"
+              className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold text-xs px-4 py-2.5 rounded-xl transition-all shadow-sm"
             >
               <span>Instant Confirmation on WhatsApp</span>
               <ArrowRight className="w-3.5 h-3.5" />
