@@ -16,6 +16,7 @@ const nextConfig: NextConfig = {
   compress: true,
   experimental: {
     agentFeedback: true,
+    agentUpgrade: "security",
     optimizePackageImports: ["lucide-react"],
   },
   cacheComponents: true,
