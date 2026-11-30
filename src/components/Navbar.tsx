@@ -166,12 +166,12 @@ const KNOWLEDGE_HUB_ITEMS: KnowledgeHubItem[] = [
     desc: "10-point statutory comparison & decision tool",
     icon: HiGlobeAlt,
   },
-  {
-    title: "Tax & VAT Calculator",
-    href: "/calculator",
-    desc: "9% Corporate Tax, SBR relief & 5% VAT estimator",
-    icon: HiCalculator,
-  },
+  // {
+  //   title: "Tax & VAT Calculator",
+  //   href: "/calculator",
+  //   desc: "9% Corporate Tax, SBR relief & 5% VAT estimator",
+  //   icon: HiCalculator,
+  // },
 ];
 
 export default function Navbar() {
@@ -256,8 +256,8 @@ export default function Navbar() {
               <Image
                 src="/logo-transparent.png"
                 alt="Auditclue Global Advisory Services LLC"
-                width={250}
-                height={75}
+                width={300}
+                height={100}
                 priority
                 fetchPriority="high"
                 sizes="(max-width: 640px) 175px, 250px"
