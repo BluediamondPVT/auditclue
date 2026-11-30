@@ -567,9 +567,9 @@ reader-optimized
                 <div className="mt-5 flex items-start gap-2.5 border-t border-border pt-4">
                   <LockKeyhole
                     size={16}
-                    className="mt-0.5 shrink-0 text-[var(--brand-teal-dark)]"
+                    className="mt-0.5 shrink-0 text-brand-teal-dark"
                   />
-                  <p className="text-xs leading-5 text-[var(--text-muted)]">
+                  <p className="text-xs leading-5 text-muted">
                     Your details are handled securely and only for the purpose
                     explained in our privacy policy.
                   </p>
