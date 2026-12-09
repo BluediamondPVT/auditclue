@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   Clock,
   Video,
@@ -10,22 +10,37 @@ import {
   ArrowRight,
   Globe2,
   Loader2,
+  ChevronDown,
 } from "lucide-react";
 import { ALL_FORM_SERVICES } from "@/data/formServices";
 
 interface TimeSlotItem {
   label: string;
+  shortLabel: string;
   minutesFromMidnight: number;
 }
 
-const TIME_SLOTS: TimeSlotItem[] = [
-  { label: "09:30 AM GST", minutesFromMidnight: 9 * 60 + 30 },
-  { label: "11:00 AM GST", minutesFromMidnight: 11 * 60 },
-  { label: "01:30 PM GST", minutesFromMidnight: 13 * 60 + 30 },
-  { label: "03:00 PM GST", minutesFromMidnight: 15 * 60 },
-  { label: "04:30 PM GST", minutesFromMidnight: 16 * 60 + 30 },
-  { label: "05:30 PM GST", minutesFromMidnight: 17 * 60 + 30 },
-];
+/** Generate 30-minute consultation slots from 09:00 AM to 05:30 PM GST (18 slots / 9 paired rows). */
+function buildHalfHourSlots(): TimeSlotItem[] {
+  const slots: TimeSlotItem[] = [];
+  for (let mins = 9 * 60; mins <= 17 * 60 + 30; mins += 30) {
+    const hour24 = Math.floor(mins / 60);
+    const minute = mins % 60;
+    const period = hour24 >= 12 ? "PM" : "AM";
+    const hour12 = hour24 % 12 === 0 ? 12 : hour24 % 12;
+    const hh = String(hour12).padStart(2, "0");
+    const mm = String(minute).padStart(2, "0");
+    const shortLabel = `${hh}:${mm} ${period}`;
+    slots.push({
+      label: `${shortLabel} GST`,
+      shortLabel,
+      minutesFromMidnight: mins,
+    });
+  }
+  return slots;
+}
+
+const TIME_SLOTS: TimeSlotItem[] = buildHalfHourSlots();
 
 interface BusinessDay {
   dayName: string;
@@ -99,7 +114,9 @@ export default function BookingCalendar() {
   const [businessDays, setBusinessDays] = useState<BusinessDay[]>(DEFAULT_DAYS);
   const [currentDubaiMinutes, setCurrentDubaiMinutes] = useState<number>(0);
   const [selectedDayIndex, setSelectedDayIndex] = useState(0);
-  const [selectedSlot, setSelectedSlot] = useState(TIME_SLOTS[1].label);
+  const [selectedSlot, setSelectedSlot] = useState(TIME_SLOTS[0].label);
+  const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
+  const timeDropdownRef = useRef<HTMLDivElement>(null);
   const [meetingType, setMeetingType] = useState<"vc" | "call" | "in_person">("vc");
   const [clientName, setClientName] = useState("");
   const [companyName, setCompanyName] = useState("");
@@ -127,6 +144,33 @@ export default function BookingCalendar() {
       }
     }
   }, []);
+
+  // Close time slot popover on outside click or Escape
+  useEffect(() => {
+    if (!isTimeDropdownOpen) return;
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        timeDropdownRef.current &&
+        !timeDropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsTimeDropdownOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsTimeDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isTimeDropdownOpen]);
 
   const selectedDate = businessDays[selectedDayIndex] || DEFAULT_DAYS[0];
 
@@ -217,9 +261,9 @@ Please confirm my appointment slot.`
   );
 
   return (
-    <div className="rounded-2xl sm:rounded-3xl bg-white border border-[#CBD5E1]/80 shadow-lg overflow-hidden text-[#071426]">
+    <div className="rounded-2xl sm:rounded-3xl bg-white border border-[#CBD5E1]/80 shadow-lg text-[#071426]">
       {/* Header Bar (Compact) */}
-      <div className="bg-[#071426] text-white p-4 sm:p-5 relative overflow-hidden">
+      <div className="bg-[#071426] text-white p-4 sm:p-5 rounded-t-2xl sm:rounded-t-3xl relative overflow-hidden">
         <div className="absolute top-0 right-0 w-48 h-48 bg-[#36A783]/20 rounded-full blur-2xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
@@ -275,28 +319,82 @@ Please confirm my appointment slot.`
 
           {/* 2. Simplified Dropdowns: Time & Meeting Channel (2 cols) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {/* Time Slot Dropdown */}
-            <div>
-              <label htmlFor="bookingTime" className="block text-xs font-semibold text-[#071426] mb-1 font-sans">
+            {/* Time Slot 2x2 Sequence Dropdown */}
+            <div ref={timeDropdownRef} className="relative">
+              <label
+                htmlFor="bookingTimeTrigger"
+                className="block text-xs font-semibold text-[#071426] mb-1 font-sans"
+              >
                 2. Select Time (Dubai GST) *
               </label>
-              <div className="relative">
-                <select
-                  id="bookingTime"
-                  value={selectedSlot}
-                  onChange={(e) => setSelectedSlot(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-xl border border-[#CBD5E1] text-xs sm:text-sm bg-[#F8FAFC] focus:bg-white text-[#071426] focus:outline-hidden focus:border-[#36A783] cursor-pointer"
+              <button
+                id="bookingTimeTrigger"
+                type="button"
+                aria-haspopup="listbox"
+                aria-expanded={isTimeDropdownOpen}
+                onClick={() => setIsTimeDropdownOpen((prev) => !prev)}
+                className={`w-full px-3 py-2.5 rounded-xl border text-xs sm:text-sm flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                  isTimeDropdownOpen
+                    ? "bg-white border-[#36A783] ring-2 ring-[#36A783]/20 text-[#071426]"
+                    : "bg-[#F8FAFC] hover:bg-white border-[#CBD5E1] text-[#071426]"
+                }`}
+              >
+                <span className="inline-flex items-center gap-2 font-medium truncate">
+                  <Clock className="w-3.5 h-3.5 text-[#36A783] shrink-0" />
+                  <span>{selectedSlot}</span>
+                </span>
+                <ChevronDown
+                  className={`w-4 h-4 text-[#64748B] shrink-0 transition-transform duration-200 ${
+                    isTimeDropdownOpen ? "rotate-180 text-[#216D56]" : ""
+                  }`}
+                />
+              </button>
+
+              {isTimeDropdownOpen && (
+                <div
+                  role="listbox"
+                  aria-label="Select 30-minute time slot in Dubai GST"
+                  className="absolute left-0 right-0 sm:right-auto sm:w-[320px] top-full mt-1.5 z-40 rounded-2xl bg-white border border-[#CBD5E1] shadow-2xl p-2.5 animate-in fade-in zoom-in-95 duration-150"
                 >
-                  {TIME_SLOTS.map((slot) => {
-                    const disabled = isSlotDisabled(slot);
-                    return (
-                      <option key={slot.label} value={slot.label} disabled={disabled}>
-                        {slot.label} {disabled ? "(Past / Closed)" : ""}
-                      </option>
-                    );
-                  })}
-                </select>
-              </div>
+                  <div className="flex items-center justify-between px-1 pb-2 mb-2 border-b border-slate-100">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#64748B]">
+                      30-Min Slots (GST)
+                    </span>
+                    <span className="text-[10px] font-mono text-[#216D56] font-semibold">
+                      {selectedDate.dateStr}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-1.5 max-h-60 overflow-y-auto pr-0.5">
+                    {TIME_SLOTS.map((slot) => {
+                      const disabled = isSlotDisabled(slot);
+                      const isSelected = selectedSlot === slot.label;
+                      return (
+                        <button
+                          key={slot.label}
+                          type="button"
+                          role="option"
+                          aria-selected={isSelected}
+                          disabled={disabled}
+                          onClick={() => {
+                            setSelectedSlot(slot.label);
+                            setIsTimeDropdownOpen(false);
+                          }}
+                          className={`px-2.5 py-2 rounded-lg text-xs font-mono transition-all text-center border ${
+                            disabled
+                              ? "bg-slate-50 text-slate-400 border-slate-100 line-through cursor-not-allowed opacity-60"
+                              : isSelected
+                              ? "bg-[#216D56] text-white border-[#216D56] font-bold shadow-xs cursor-pointer"
+                              : "bg-[#F8FAFC] text-[#071426] border-[#E2E8F0] hover:bg-[#EAF4F0] hover:border-[#36A783]/60 hover:text-[#216D56] cursor-pointer"
+                          }`}
+                        >
+                          {slot.shortLabel}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Preferred Meeting Dropdown (Call / In Person / VC) */}
