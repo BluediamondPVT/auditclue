@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ClientPortalTrigger } from "@/components/ClientPortalModal";
 import type { IconType } from "react-icons";
 import {
   ArrowUpRight,
@@ -25,6 +26,7 @@ import {
   HiCpuChip,
   HiCalendarDays,
   HiFolderOpen,
+  HiDocumentText,
 } from "react-icons/hi2";
 
 interface NavLinkItem {
@@ -155,17 +157,23 @@ interface KnowledgeHubItem {
 
 const KNOWLEDGE_HUB_ITEMS: KnowledgeHubItem[] = [
   {
-    title: "Regulatory Blog & Insights",
+    title: "Blogs & Insights",
     href: "/blog",
     desc: "UAE Corporate Tax, VAT & statutory guides",
     icon: HiFolderOpen,
   },
   {
-    title: "Mainland vs Free Zone",
-    href: "/freezone-vs-mainland",
-    desc: "10-point statutory comparison & decision tool",
-    icon: HiGlobeAlt,
+    title: "Publications",
+    href: "/publications",
+    desc: "UAE tax, audit & regulatory technical briefs",
+    icon: HiDocumentText,
   },
+  // {
+  //   title: "Mainland vs Free Zone",
+  //   href: "/freezone-vs-mainland",
+  //   desc: "10-point statutory comparison & decision tool",
+  //   icon: HiGlobeAlt,
+  // },
   // {
   //   title: "Tax & VAT Calculator",
   //   href: "/calculator",
@@ -481,11 +489,9 @@ export default function Navbar() {
 
                   <div className="space-y-1">
                     {/* Client Portal */}
-                    <a
-                      href="https://crm.auditclue.app/client-portal/login"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group/item flex items-center justify-between p-2.5 rounded-xl hover:bg-[#EAF4F0]/70 border border-transparent hover:border-[#36A783]/30 transition-all"
+                    <ClientPortalTrigger
+                      onBeforeOpen={() => setDesktopDropdown(null)}
+                      className="w-full text-left group/item flex items-center justify-between p-2.5 rounded-xl hover:bg-[#EAF4F0]/70 border border-transparent hover:border-[#36A783]/30 transition-all"
                     >
                       <div className="flex items-center gap-2.5">
                         <div className="w-7 h-7 rounded-lg bg-[#EAF4F0] text-[#216D56] flex items-center justify-center shrink-0 group-hover/item:bg-[#36A783] group-hover/item:text-white transition-colors">
@@ -501,7 +507,7 @@ export default function Navbar() {
                         </div>
                       </div>
                       <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover/item:text-[#36A783] transition-colors" />
-                    </a>
+                    </ClientPortalTrigger>
 
                     {/* Employee Portal */}
                     <a
@@ -760,17 +766,14 @@ export default function Navbar() {
 
           <div className="mt-6 flex flex-col gap-2.5">
             <div className="grid grid-cols-2 gap-2">
-              <a
-                href="https://crm.auditclue.app/client-portal/login"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={closeMenu}
+              <ClientPortalTrigger
+                onBeforeOpen={closeMenu}
                 tabIndex={menuOpen ? 0 : -1}
                 className="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-white py-2.5 text-xs font-semibold text-[#233F5B] hover:text-[#36A783] hover:bg-[#EAF4F0]/60 transition-all shadow-xs"
               >
                 <Lock className="w-3.5 h-3.5 text-[#36A783]" />
                 <span>Client Portal</span>
-              </a>
+              </ClientPortalTrigger>
               <a
                 href="https://crm.auditclue.app/login"
                 target="_blank"

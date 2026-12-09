@@ -138,10 +138,11 @@ const TESTIMONIALS: TestimonialItem[] = [
 const CREDENTIAL_BADGES = [
   {
     title: "UAE Tax & Compliance Specialists",
-    desc: "Dedicated advisory support for Corporate Tax, VAT & EmaraTax compliance",
+    desc:
+      "Dedicated advisory support for Corporate Tax, VAT & EmaraTax compliance",
   },
   {
-    title: "Chartered CPAs & ACCA",
+    title: "Chartered Accountant CPAs & ACCA",
     desc: "All deliverables signed off by certified senior accountants",
   },
   {
@@ -343,7 +344,9 @@ export default function TestimonialsSection() {
             {/* Aggregate Rating Proof Pill (Google Reviews Style) */}
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <div className="inline-flex items-center gap-2 bg-white border border-slate-200 px-3.5 py-1.5 rounded-full shadow-2xs">
-                <span className="text-xs font-extrabold text-[#071426]">4.9</span>
+                <span className="text-xs font-extrabold text-[#071426]">
+                  4.9
+                </span>
                 <div className="flex items-center gap-0.5 text-[#FBBC04]">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className="w-3.5 h-3.5 fill-[#FBBC04]" />
@@ -485,7 +488,8 @@ export default function TestimonialsSection() {
                 Have you worked with Auditclue Advisory?
               </h3>
               <p className="text-xs text-[#64748B] font-sans mt-0.5">
-                Share your feedback directly — verified reviews help UAE founders and CFOs choose with confidence.
+                Share your feedback directly — verified reviews help UAE
+                founders and CFOs choose with confidence.
               </p>
             </div>
           </div>

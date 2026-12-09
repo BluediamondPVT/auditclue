@@ -5,6 +5,7 @@ import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FlowText from "@/components/FlowText";
+import { ClientPortalTrigger } from "@/components/ClientPortalModal";
 import { PROCESS_STEPS_DATA, PROCESS_PAGE_INTRO } from "@/data/processData";
 import {
   MessageSquareQuote,
@@ -294,14 +295,11 @@ export default function ProcessPage() {
                           {/* Step 3 Direct Portal Access Button */}
                           {item.number === "03" && (
                             <div className="mb-6">
-                              <Link
-                                href="https://crm.auditclue.app/client-portal/login"
-                                className="inline-flex items-center gap-2.5 text-xs font-mono font-bold text-[#071426] bg-[#C6F850] hover:bg-[#36A783] hover:text-white px-4 py-2.5 rounded-xl border border-[#071426]/10 shadow-xs transition-all group/btn"
-                              >
+                              <ClientPortalTrigger className="inline-flex items-center gap-2.5 text-xs font-mono font-bold text-[#071426] bg-[#C6F850] hover:bg-[#36A783] hover:text-white px-4 py-2.5 rounded-xl border border-[#071426]/10 shadow-xs transition-all group/btn">
                                 <Lock className="w-3.5 h-3.5 text-[#071426] group-hover/btn:text-white" />
                                 <span>Access Digital Client Portal (AES-256 Vault)</span>
                                 <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
-                              </Link>
+                              </ClientPortalTrigger>
                             </div>
                           )}
                         </div>

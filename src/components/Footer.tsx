@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
+import { ClientPortalTrigger } from "@/components/ClientPortalModal";
 export default function Footer() {
   const footerRef = useRef<HTMLElement>(null);
   const brandAreaRef = useRef<HTMLDivElement>(null);
@@ -158,20 +159,36 @@ export default function Footer() {
             <ul className="space-y-3 text-[14px] text-[#A8B7C9]">
               <li>
                 <Link
+                  href="/blog"
+                  className="text-[#83D9BE] hover:text-white font-medium transition-colors inline-flex items-center gap-1.5"
+                >
+                  Blogs &amp; Insights
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/publications"
+                  className="text-[#83D9BE] hover:text-white font-medium transition-colors inline-flex items-center gap-1.5"
+                >
+                  Publications
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/compliance-calendar"
                   className="text-[#83D9BE] hover:text-white font-medium transition-colors inline-flex items-center gap-1.5"
                 >
                   Compliance Calendar 2026/27
                 </Link>
               </li>
-              <li>
+              {/* <li>
                 <Link
                   href="/freezone-vs-mainland"
                   className="text-[#83D9BE] hover:text-white font-medium transition-colors inline-flex items-center gap-1.5"
                 >
                   Mainland vs Free Zone Guide
                 </Link>
-              </li>
+              </li> */}
               {/* <li>
                 <Link
                   href="/calculator"
@@ -181,14 +198,9 @@ export default function Footer() {
                 </Link>
               </li> */}
               <li>
-                <a
-                  href="https://crm.auditclue.app/client-portal/login"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white transition-colors"
-                >
+                <ClientPortalTrigger className="hover:text-white transition-colors text-left">
                   Client Portal
-                </a>
+                </ClientPortalTrigger>
               </li>
               <li>
                 <a

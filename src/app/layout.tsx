@@ -3,6 +3,7 @@ import { Lora, Kumbh_Sans, Caveat } from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll";
 import { OrganizationSchema } from "@/components/JsonLd";
 import FloatingContactWidget from "@/components/FloatingContactWidget";
+import ClientPortalModal from "@/components/ClientPortalModal";
 import "./globals.css";
 
 const lora = Lora({
@@ -158,6 +159,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col font-sans">
         <SmoothScroll>{children}</SmoothScroll>
         <FloatingContactWidget />
+        <ClientPortalModal />
       </body>
     </html>
   );

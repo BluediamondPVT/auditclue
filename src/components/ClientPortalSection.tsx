@@ -18,6 +18,7 @@ import {
   Users,
 } from "lucide-react";
 import FlowText from "@/components/FlowText";
+import { ClientPortalTrigger } from "@/components/ClientPortalModal";
 export default function ClientPortalSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const mockupRef = useRef<HTMLDivElement>(null);
@@ -273,15 +274,10 @@ export default function ClientPortalSection() {
                 <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
 
-              <a
-                href="https://crm.auditclue.app/client-portal/login"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#83D9BE] hover:text-white px-5 py-3.5 rounded-xl border border-white/10 hover:border-[#36A783]/40 bg-white/[0.04] hover:bg-white/[0.08] transition-all cursor-pointer"
-              >
+              <ClientPortalTrigger className="inline-flex items-center gap-2 text-sm font-semibold text-[#83D9BE] hover:text-white px-5 py-3.5 rounded-xl border border-white/10 hover:border-[#36A783]/40 bg-white/[0.04] hover:bg-white/[0.08] transition-all cursor-pointer">
                 <Lock className="w-4 h-4 text-[#36A783]" />
                 <span>Existing client? Log in</span>
-              </a>
+              </ClientPortalTrigger>
             </div>
 
           </div>

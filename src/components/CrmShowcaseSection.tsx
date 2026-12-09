@@ -17,6 +17,7 @@ import {
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import FlowText from "@/components/FlowText";
+import { ClientPortalTrigger } from "@/components/ClientPortalModal";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -406,15 +407,10 @@ export default function CrmShowcaseSection() {
 
             {/* Call to Action Buttons */}
             <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <a
-                href="https://crm.auditclue.app/client-portal/login"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-[#36A783] hover:bg-[#2E8C6D] text-[#071426] text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-xl transition-all shadow-md shadow-[#36A783]/20 hover:scale-[1.02]"
-              >
+              <ClientPortalTrigger className="inline-flex items-center gap-2 bg-[#36A783] hover:bg-[#2E8C6D] text-[#071426] text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-xl transition-all shadow-md shadow-[#36A783]/20 hover:scale-[1.02]">
                 <span>Launch Client Portal</span>
                 <ExternalLink className="w-4 h-4" />
-              </a>
+              </ClientPortalTrigger>
 
               <Link
                 href="/#consult-form"
