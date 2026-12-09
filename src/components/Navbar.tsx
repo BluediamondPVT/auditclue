@@ -458,83 +458,16 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Primary CTA & Portal Login (Right) */}
+          {/* Primary CTA & Client Portal (Right) */}
           <div className="hidden lg:flex items-center justify-end gap-2.5 shrink-0">
-            {/* Portal Login Dropdown */}
-            <div className="relative group">
-              <button
-                type="button"
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-[13px] font-semibold text-[#233F5B] hover:text-[#36A783] rounded-full border border-slate-200 hover:border-[#36A783]/40 bg-white/80 hover:bg-[#EAF4F0]/60 transition-all shadow-xs cursor-pointer"
-                aria-haspopup="true"
-              >
-                <Lock className="w-3.5 h-3.5 text-[#36A783]" />
-                <span>Portal Login</span>
-                <ChevronDown
-                  size={13}
-                  strokeWidth={2}
-                  className="transition-transform duration-200 group-hover:rotate-180 text-slate-400 group-hover:text-[#36A783]"
-                  aria-hidden="true"
-                />
-              </button>
-
-              {/* Portal Hover Dropdown Menu */}
-              <div className="absolute right-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 pointer-events-none group-hover:pointer-events-auto z-50 before:content-[''] before:absolute before:-top-3 before:inset-x-0 before:h-4">
-                <div className="w-64 rounded-2xl bg-white p-2.5 shadow-2xl border border-slate-200/90 backdrop-blur-2xl text-[#071426]">
-                  {/* <div className="px-2.5 py-1.5 mb-1 border-b border-slate-100 flex items-center justify-between">
-                    <span className="text-[10px] font-mono font-bold tracking-wider uppercase text-[#64748B]">
-                      Secure Portals
-                    </span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#36A783]" />
-                  </div> */}
-
-                  <div className="space-y-1">
-                    {/* Client Portal */}
-                    <ClientPortalTrigger
-                      onBeforeOpen={() => setDesktopDropdown(null)}
-                      className="w-full text-left group/item flex items-center justify-between p-2.5 rounded-xl hover:bg-[#EAF4F0]/70 border border-transparent hover:border-[#36A783]/30 transition-all"
-                    >
-                      <div className="flex items-center gap-2.5">
-                        <div className="w-7 h-7 rounded-lg bg-[#EAF4F0] text-[#216D56] flex items-center justify-center shrink-0 group-hover/item:bg-[#36A783] group-hover/item:text-white transition-colors">
-                          <Lock className="w-3.5 h-3.5" />
-                        </div>
-                        <div>
-                          <p className="text-xs font-bold text-[#071426] group-hover/item:text-[#216D56] transition-colors">
-                            Client Portal
-                          </p>
-                          <p className="text-[10px] text-[#64748B]">
-                            Access documents & audits
-                          </p>
-                        </div>
-                      </div>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover/item:text-[#36A783] transition-colors" />
-                    </ClientPortalTrigger>
-
-                    {/* Employee Portal */}
-                    <a
-                      href="https://crm.auditclue.app/login"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group/item flex items-center justify-between p-2.5 rounded-xl hover:bg-[#EAF4F0]/70 border border-transparent hover:border-[#36A783]/30 transition-all"
-                    >
-                      <div className="flex items-center gap-2.5">
-                        <div className="w-7 h-7 rounded-lg bg-[#EAF4F0] text-[#216D56] flex items-center justify-center shrink-0 group-hover/item:bg-[#36A783] group-hover/item:text-white transition-colors">
-                          <Briefcase className="w-3.5 h-3.5" />
-                        </div>
-                        <div>
-                          <p className="text-xs font-bold text-[#071426] group-hover/item:text-[#216D56] transition-colors">
-                            Employee Portal
-                          </p>
-                          <p className="text-[10px] text-[#64748B]">
-                            Staff workspace & tools
-                          </p>
-                        </div>
-                      </div>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover/item:text-[#36A783] transition-colors" />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
+            {/* Direct Client Portal Button (Opens Login Info Popup) */}
+            <ClientPortalTrigger
+              onBeforeOpen={() => setDesktopDropdown(null)}
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-[13px] font-semibold text-[#233F5B] hover:text-[#36A783] rounded-full border border-slate-200 hover:border-[#36A783]/40 bg-white/80 hover:bg-[#EAF4F0]/60 transition-all shadow-xs"
+            >
+              <Lock className="w-3.5 h-3.5 text-[#36A783]" />
+              <span>Client Portal</span>
+            </ClientPortalTrigger>
 
             {/* Book a Consultation */}
             <Link

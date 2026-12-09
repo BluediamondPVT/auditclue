@@ -26,7 +26,8 @@ export default function ContactIntakeTabs() {
           const el = document.getElementById("contact-intake");
           if (el) {
             const navOffset = window.innerWidth >= 1024 ? 90 : 80;
-            const top = el.getBoundingClientRect().top + window.scrollY - navOffset;
+            const top =
+              el.getBoundingClientRect().top + window.scrollY - navOffset;
             window.scrollTo({ top, behavior: "smooth" });
           }
         }, 100);
@@ -40,7 +41,8 @@ export default function ContactIntakeTabs() {
           const el = document.getElementById("contact-intake");
           if (el) {
             const navOffset = window.innerWidth >= 1024 ? 90 : 80;
-            const top = el.getBoundingClientRect().top + window.scrollY - navOffset;
+            const top =
+              el.getBoundingClientRect().top + window.scrollY - navOffset;
             window.scrollTo({ top, behavior: "smooth" });
           }
         }, 100);
@@ -106,7 +108,9 @@ export default function ContactIntakeTabs() {
               }`}
             >
               <span className="sm:hidden">Consultation</span>
-              <span className="hidden sm:inline">Request Free Consultation</span>
+              <span className="hidden sm:inline">
+                Request Free Consultation
+              </span>
             </div>
             <div
               className={`text-[10px] sm:text-[11px] font-sans truncate mt-0.5 ${
@@ -114,7 +118,9 @@ export default function ContactIntakeTabs() {
               }`}
             >
               <span className="sm:hidden">24h Response</span>
-              <span className="hidden sm:inline">Inquiry form (24h response)</span>
+              <span className="hidden sm:inline">
+                Inquiry form (24h response)
+              </span>
             </div>
           </div>
           {activeTab === "consult" && (
@@ -158,7 +164,9 @@ export default function ContactIntakeTabs() {
               }`}
             >
               <span className="sm:hidden">Live Calendar</span>
-              <span className="hidden sm:inline">Schedule 1-on-1 advisor slot</span>
+              <span className="hidden sm:inline">
+                Schedule 1-on-1 advisor slot
+              </span>
             </div>
           </div>
           <span
@@ -183,7 +191,7 @@ export default function ContactIntakeTabs() {
             <ContactForm />
 
             {/* Key Commitments Badges (Padded & Rounded Card) */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#CBD5E1]/80 shadow-xs space-y-2.5">
+            {/* <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#CBD5E1]/80 shadow-xs space-y-2.5">
               <div className="flex items-center gap-2.5 text-xs sm:text-sm text-[#475569]">
                 <CheckCircle2 className="w-4 h-4 text-[#36A783] shrink-0" />
                 <span className="font-medium">Guaranteed 24-hour response on all consultation forms</span>
@@ -196,7 +204,7 @@ export default function ContactIntakeTabs() {
                 <Clock className="w-4 h-4 text-[#36A783] shrink-0" />
                 <span className="font-medium">Itemized milestone proposals with zero hidden fees</span>
               </div>
-            </div>
+            </div> */}
           </div>
         ) : (
           <div className="animate-in fade-in duration-300">

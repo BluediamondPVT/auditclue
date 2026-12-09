@@ -55,7 +55,7 @@ export default function ContactForm({ defaultService }: ContactFormProps = {}) {
   const handleChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
-    >
+    >,
   ) => {
     const { name, value, type } = e.target;
     if (type === "checkbox") {
@@ -79,11 +79,15 @@ export default function ContactForm({ defaultService }: ContactFormProps = {}) {
     const emailVal = formData.email.trim();
     const phoneVal = formData.mobile.replace(/\D/g, "");
 
-    const hasValidEmail = Boolean(emailVal && emailVal.includes("@") && emailVal.includes("."));
+    const hasValidEmail = Boolean(
+      emailVal && emailVal.includes("@") && emailVal.includes("."),
+    );
     const hasValidPhone = Boolean(phoneVal.length >= 7);
 
     if (!hasValidEmail && !hasValidPhone) {
-      setErrorMsg("Please provide at least a valid phone / WhatsApp number or email address.");
+      setErrorMsg(
+        "Please provide at least a valid phone / WhatsApp number or email address.",
+      );
       return false;
     }
 
@@ -148,7 +152,8 @@ export default function ContactForm({ defaultService }: ContactFormProps = {}) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           fullName: formData.fullName,
-          companyName: formData.companyName || `${formData.fullName} (Direct Inquiry)`,
+          companyName:
+            formData.companyName || `${formData.fullName} (Direct Inquiry)`,
           email: formData.email,
           mobile: formData.mobile,
           service: formData.service || "UAE Corporate Tax",
@@ -170,7 +175,7 @@ export default function ContactForm({ defaultService }: ContactFormProps = {}) {
         timestamp: data.timestamp,
       });
       setSubmitted(true);
-    } catch (err: unknown) {
+    } catch (err) {
       const msg =
         err instanceof Error
           ? err.message
@@ -184,7 +189,7 @@ export default function ContactForm({ defaultService }: ContactFormProps = {}) {
   // WhatsApp instant route with pre-filled Reference ID
   const whatsAppDirectUrl = submissionMeta
     ? `https://wa.me/971547338583?text=${encodeURIComponent(
-        `Hello Auditclue Advisory Desk, I just submitted an inquiry on your website.\n- Reference: ${submissionMeta.referenceId}\n- Name: ${formData.fullName}\n- Service: ${formData.service}\nPlease route this to the senior partner in charge.`
+        `Hello Auditclue Advisory Desk, I just submitted an inquiry on your website.\n- Reference: ${submissionMeta.referenceId}\n- Name: ${formData.fullName}\n- Service: ${formData.service}\nPlease route this to the senior partner in charge.`,
       )}`
     : "https://wa.me/971547338583";
 
@@ -216,8 +221,11 @@ export default function ContactForm({ defaultService }: ContactFormProps = {}) {
         </h3>
 
         <p className="text-sm sm:text-base text-[#4A5D73] max-w-lg mx-auto leading-relaxed text-center mb-6 font-sans">
-          Thank you, <strong className="text-[#071426]">{formData.fullName}</strong>. Your inquiry for{" "}
-          <strong className="text-[#071426]">{formData.service}</strong> has been logged directly with our Senior Partner Advisory Desk.
+          Thank you,{" "}
+          <strong className="text-[#071426]">{formData.fullName}</strong>. Your
+          inquiry for{" "}
+          <strong className="text-[#071426]">{formData.service}</strong> has
+          been logged directly with our Senior Partner Advisory Desk.
         </p>
 
         {/* Reference ID Capsule */}
@@ -251,7 +259,9 @@ export default function ContactForm({ defaultService }: ContactFormProps = {}) {
           </div>
           <div className="mt-2 pt-2 border-t border-[#E2E8F0] flex items-center justify-between text-[11px] text-[#64748B] font-mono">
             <span>Logged: {submissionMeta.timestamp} GST</span>
-            <span className="text-[#36A783] font-semibold">Priority 1 Queue</span>
+            <span className="text-[#36A783] font-semibold">
+              Priority 1 Queue
+            </span>
           </div>
         </div>
 
@@ -351,7 +361,8 @@ export default function ContactForm({ defaultService }: ContactFormProps = {}) {
                 <button
                   type="button"
                   onClick={() => {
-                    if (item.step < currentStep) setCurrentStep(item.step as 1 | 2 | 3);
+                    if (item.step < currentStep)
+                      setCurrentStep(item.step as 1 | 2 | 3);
                   }}
                   disabled={item.step > currentStep}
                   className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono transition-all ${
@@ -363,7 +374,10 @@ export default function ContactForm({ defaultService }: ContactFormProps = {}) {
                   }`}
                 >
                   {isCompleted ? (
-                    <Check className="w-3.5 h-3.5 text-[#36A783]" strokeWidth={2.5} />
+                    <Check
+                      className="w-3.5 h-3.5 text-[#36A783]"
+                      strokeWidth={2.5}
+                    />
                   ) : (
                     <span>{item.num}</span>
                   )}
@@ -386,7 +400,10 @@ export default function ContactForm({ defaultService }: ContactFormProps = {}) {
 
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Anti-Spam Hidden Honeypot Field */}
-        <div className="opacity-0 absolute -z-10 w-0 h-0 overflow-hidden pointer-events-none select-none" aria-hidden="true">
+        <div
+          className="opacity-0 absolute -z-10 w-0 h-0 overflow-hidden pointer-events-none select-none"
+          aria-hidden="true"
+        >
           <label htmlFor="website_url_hp">Leave this field blank</label>
           <input
             type="text"
@@ -581,7 +598,7 @@ export default function ContactForm({ defaultService }: ContactFormProps = {}) {
             </div>
 
             {/* Cloudflare Turnstile & Bot Shield Verification Pill (Compact) */}
-            <div className="p-2.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] flex items-center justify-between gap-2">
+            {/* <div className="p-2.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#36A783] shrink-0" />
                 <span className="text-xs text-[#64748B] font-sans">
@@ -591,7 +608,7 @@ export default function ContactForm({ defaultService }: ContactFormProps = {}) {
               <span className="text-[11px] font-mono text-[#216D56] bg-white border border-[#36A783]/30 px-2 py-0.5 rounded-md font-semibold">
                 Protected
               </span>
-            </div>
+            </div> */}
 
             {/* Privacy Checkbox */}
             <div className="flex items-start gap-2 pt-0.5">
@@ -603,7 +620,10 @@ export default function ContactForm({ defaultService }: ContactFormProps = {}) {
                 onChange={handleChange}
                 className="mt-0.5 h-4 w-4 rounded-md border-[#CBD5E1] text-[#36A783] focus:ring-[#36A783] cursor-pointer"
               />
-              <label htmlFor="consent" className="text-xs text-[#556980] font-sans leading-relaxed cursor-pointer select-none">
+              <label
+                htmlFor="consent"
+                className="text-xs text-[#556980] font-sans leading-relaxed cursor-pointer select-none"
+              >
                 I consent to Auditclue storing my inquiry in accordance with the{" "}
                 <Link
                   href="/privacy"
@@ -645,7 +665,9 @@ export default function ContactForm({ defaultService }: ContactFormProps = {}) {
                   ) : (
                     <>
                       <span>Submit Request</span>
-                      <span className="text-base leading-none font-sans">↳</span>
+                      <span className="text-base leading-none font-sans">
+                        ↳
+                      </span>
                     </>
                   )}
                 </span>

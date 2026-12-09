@@ -55,23 +55,34 @@ export const BLOG_POSTS: BlogPostDetail[] = [
     categoryColor: "bg-[#EAF4F0]/95 text-[#216D56] border-[#36A783]/40",
     badge: "STATUTORY GUIDE",
     image: "/images/blog/tax-deadlines.jpg",
-    title: "UAE Corporate Tax Filing Deadlines & FTA Penalty Prevention (2025–2026)",
+    title:
+      "UAE Corporate Tax Filing Deadlines & FTA Penalty Prevention (2025–2026)",
     excerpt:
       "A comprehensive walkthrough of the 9-month statutory filing timeline following your financial year-end, EmaraTax submission protocols, and how to prevent mandatory AED 10,000 to AED 20,000 late penalties.",
     readTime: "6 min read",
     date: "October 2026",
     dateISO: "2026-10-15",
     author: {
-      name: "Tariq Al-Mansoor, CTA",
+      // name: "Tariq Al-Mansoor, CTA",
+      name: "Lorem ",
       role: "Senior Partner, Direct Tax Advisory",
       credentials: "Chartered Tax Advisor | Corporate Tax Specialist",
     },
     featured: true,
     tableOfContents: [
-      { id: "statutory-timeline", title: "1. The 9-Month Statutory Filing Timeline" },
+      {
+        id: "statutory-timeline",
+        title: "1. The 9-Month Statutory Filing Timeline",
+      },
       { id: "penalty-matrix", title: "2. Official FTA Penalty Structure" },
-      { id: "emaratax-submission", title: "3. Step-by-Step EmaraTax Submission Protocol" },
-      { id: "pre-filing-checklist", title: "4. Pre-Filing Statutory Checklist" },
+      {
+        id: "emaratax-submission",
+        title: "3. Step-by-Step EmaraTax Submission Protocol",
+      },
+      {
+        id: "pre-filing-checklist",
+        title: "4. Pre-Filing Statutory Checklist",
+      },
       { id: "common-pitfalls", title: "5. Top 4 Filing Blunders to Avoid" },
     ],
     keyTakeaways: [
@@ -89,12 +100,37 @@ export const BLOG_POSTS: BlogPostDetail[] = [
           "For example, for businesses operating on the standard calendar year (1 January to 31 December), the statutory deadline for the 2025 financial period falls precisely on 30 September 2026. If your financial year closes on 31 March, your filing window closes on 31 December of the same calendar year.",
         ],
         table: {
-          headers: ["Financial Year End", "Statutory Return Deadline", "Tax Payment Due Date", "Applicable Portal"],
+          headers: [
+            "Financial Year End",
+            "Statutory Return Deadline",
+            "Tax Payment Due Date",
+            "Applicable Portal",
+          ],
           rows: [
-            ["31 December (Calendar Year)", "30 September (Next Year)", "Simultaneous with Return", "FTA EmaraTax Platform"],
-            ["31 March", "31 December (Same Year)", "Simultaneous with Return", "FTA EmaraTax Platform"],
-            ["30 June", "31 March (Next Year)", "Simultaneous with Return", "FTA EmaraTax Platform"],
-            ["30 September", "30 June (Next Year)", "Simultaneous with Return", "FTA EmaraTax Platform"],
+            [
+              "31 December (Calendar Year)",
+              "30 September (Next Year)",
+              "Simultaneous with Return",
+              "FTA EmaraTax Platform",
+            ],
+            [
+              "31 March",
+              "31 December (Same Year)",
+              "Simultaneous with Return",
+              "FTA EmaraTax Platform",
+            ],
+            [
+              "30 June",
+              "31 March (Next Year)",
+              "Simultaneous with Return",
+              "FTA EmaraTax Platform",
+            ],
+            [
+              "30 September",
+              "30 June (Next Year)",
+              "Simultaneous with Return",
+              "FTA EmaraTax Platform",
+            ],
           ],
         },
       },
@@ -113,7 +149,8 @@ export const BLOG_POSTS: BlogPostDetail[] = [
         callout: {
           type: "warning",
           title: "Crucial Notice on EmaraTax System Locks",
-          text: "Unpaid administrative penalties block subsequent trade license renewals, FTA tax residence certificate issuances, and commercial VAT refunds. Proactive settlement or formal reconsideration filing is essential within 40 business days.",
+          text:
+            "Unpaid administrative penalties block subsequent trade license renewals, FTA tax residence certificate issuances, and commercial VAT refunds. Proactive settlement or formal reconsideration filing is essential within 40 business days.",
         },
       },
       {
@@ -153,15 +190,18 @@ export const BLOG_POSTS: BlogPostDetail[] = [
     faqs: [
       {
         q: "What if our business made a financial loss this year?",
-        a: "A Corporate Tax return must still be submitted. Losses incurred can be carried forward indefinitely to offset up to 75% of taxable income in subsequent financial periods, provided ownership continuity criteria are satisfied.",
+        a:
+          "A Corporate Tax return must still be submitted. Losses incurred can be carried forward indefinitely to offset up to 75% of taxable income in subsequent financial periods, provided ownership continuity criteria are satisfied.",
       },
       {
         q: "Can we request an extension for our Corporate Tax return deadline?",
-        a: "Under Federal Decree-Law No. 47 of 2022, deadline extensions are granted only under exceptional force majeure circumstances officially recognized by the FTA. Normal administrative delays are not accepted as valid grounds.",
+        a:
+          "Under Federal Decree-Law No. 47 of 2022, deadline extensions are granted only under exceptional force majeure circumstances officially recognized by the FTA. Normal administrative delays are not accepted as valid grounds.",
       },
       {
         q: "Do Free Zone companies need to file a Corporate Tax return?",
-        a: "Yes. All Free Zone entities—regardless of whether they qualify for 0% Corporate Tax or are dormant—are legally mandated to register and file an annual Corporate Tax return accompanied by audited financial accounts.",
+        a:
+          "Yes. All Free Zone entities—regardless of whether they qualify for 0% Corporate Tax or are dormant—are legally mandated to register and file an annual Corporate Tax return accompanied by audited financial accounts.",
       },
     ],
     relatedSlugs: [
@@ -176,7 +216,8 @@ export const BLOG_POSTS: BlogPostDetail[] = [
     categoryColor: "bg-[#EFF6FF]/95 text-[#1D4ED8] border-[#93C5FD]/60",
     badge: "POLICY UPDATE",
     image: "/images/blog/sbr-relief.jpg",
-    title: "Small Business Relief Extended to 31 December 2029: Eligibility Criteria & Revenue Caps",
+    title:
+      "Small Business Relief Extended to 31 December 2029: Eligibility Criteria & Revenue Caps",
     excerpt:
       "Ministerial decision updates on the AED 3,000,000 gross revenue threshold. How resident taxable persons can claim 0% effective tax and simplified accounting rules through tax periods ending 2029.",
     readTime: "5 min read",
@@ -189,11 +230,23 @@ export const BLOG_POSTS: BlogPostDetail[] = [
     },
     featured: true,
     tableOfContents: [
-      { id: "sbr-overview", title: "1. Overview of Small Business Relief Extension" },
-      { id: "eligibility-criteria", title: "2. Key Eligibility Criteria & The AED 3M Cap" },
-      { id: "excluded-entities", title: "3. Disqualified Entities & Red Flags" },
+      {
+        id: "sbr-overview",
+        title: "1. Overview of Small Business Relief Extension",
+      },
+      {
+        id: "eligibility-criteria",
+        title: "2. Key Eligibility Criteria & The AED 3M Cap",
+      },
+      {
+        id: "excluded-entities",
+        title: "3. Disqualified Entities & Red Flags",
+      },
       { id: "cash-accounting", title: "4. Simplified Cash-Basis Accounting" },
-      { id: "election-procedure", title: "5. How to Elect for SBR on EmaraTax" },
+      {
+        id: "election-procedure",
+        title: "5. How to Elect for SBR on EmaraTax",
+      },
     ],
     keyTakeaways: [
       "Small Business Relief (SBR) allows resident businesses with gross revenue ≤ AED 3,000,000 to be treated as having zero taxable income.",
@@ -219,10 +272,26 @@ export const BLOG_POSTS: BlogPostDetail[] = [
         table: {
           headers: ["Requirement", "Statutory Rule", "Practical Impact"],
           rows: [
-            ["Tax Residency", "Must be a UAE Resident Person (Natural or Juridical)", "Foreign branches of non-resident companies cannot apply"],
-            ["Revenue Ceiling", "Gross revenue ≤ AED 3,000,000 in current & prior periods", "Exceeding AED 3M in any year disqualifies business permanently from SBR"],
-            ["Timeframe", "Tax periods commencing on or after 1 June 2023 to 31 Dec 2029", "Provides predictable 0% tax runway for early-stage ventures"],
-            ["Accounting Basis", "May elect Cash-Basis Accounting under Ministerial Decision", "Reduces bookkeeping overhead significantly"],
+            [
+              "Tax Residency",
+              "Must be a UAE Resident Person (Natural or Juridical)",
+              "Foreign branches of non-resident companies cannot apply",
+            ],
+            [
+              "Revenue Ceiling",
+              "Gross revenue ≤ AED 3,000,000 in current & prior periods",
+              "Exceeding AED 3M in any year disqualifies business permanently from SBR",
+            ],
+            [
+              "Timeframe",
+              "Tax periods commencing on or after 1 June 2023 to 31 Dec 2029",
+              "Provides predictable 0% tax runway for early-stage ventures",
+            ],
+            [
+              "Accounting Basis",
+              "May elect Cash-Basis Accounting under Ministerial Decision",
+              "Reduces bookkeeping overhead significantly",
+            ],
           ],
         },
       },
@@ -240,7 +309,8 @@ export const BLOG_POSTS: BlogPostDetail[] = [
         callout: {
           type: "important",
           title: "GAAR Warning on Related Party Splitting",
-          text: "Splitting a single trading business into two separate trade licenses (e.g. License A and License B) solely to keep both below AED 3,000,000 is treated by the FTA as tax avoidance and results in severe penalties.",
+          text:
+            "Splitting a single trading business into two separate trade licenses (e.g. License A and License B) solely to keep both below AED 3,000,000 is treated by the FTA as tax avoidance and results in severe penalties.",
         },
       },
       {
@@ -262,16 +332,20 @@ export const BLOG_POSTS: BlogPostDetail[] = [
     ],
     faqs: [
       {
-        q: "Do I still have to register for Corporate Tax if I am eligible for SBR?",
-        a: "Yes. Every commercial entity in the UAE must register with the FTA and obtain a Tax Registration Number (TRN), regardless of whether revenue is below AED 3,000,000.",
+        q:
+          "Do I still have to register for Corporate Tax if I am eligible for SBR?",
+        a:
+          "Yes. Every commercial entity in the UAE must register with the FTA and obtain a Tax Registration Number (TRN), regardless of whether revenue is below AED 3,000,000.",
       },
       {
         q: "What happens if our revenue hits AED 3,100,000 next year?",
-        a: "If revenue crosses AED 3,000,000 in any tax period, Small Business Relief ceases to apply for that period and all subsequent periods. Standard Corporate Tax rules (0% on first AED 375k, 9% on excess) will apply.",
+        a:
+          "If revenue crosses AED 3,000,000 in any tax period, Small Business Relief ceases to apply for that period and all subsequent periods. Standard Corporate Tax rules (0% on first AED 375k, 9% on excess) will apply.",
       },
       {
         q: "Can we carry forward tax losses while claiming SBR?",
-        a: "No. In tax periods where SBR is elected, any tax losses incurred in that period cannot be carried forward to future tax periods.",
+        a:
+          "No. In tax periods where SBR is elected, any tax losses incurred in that period cannot be carried forward to future tax periods.",
       },
     ],
     relatedSlugs: [
@@ -298,11 +372,26 @@ export const BLOG_POSTS: BlogPostDetail[] = [
       credentials: "Fellow of ICAEW | International Tax Specialist",
     },
     tableOfContents: [
-      { id: "qfzp-overview", title: "1. The 0% Corporate Tax Promise in Free Zones" },
-      { id: "five-conditions", title: "2. The 5 Cumulative Conditions for QFZP" },
-      { id: "qualifying-activities", title: "3. Qualifying Activities vs. Excluded Activities" },
-      { id: "de-minimis-test", title: "4. The De Minimis Rule (5% / AED 5M Cap)" },
-      { id: "economic-substance", title: "5. Economic Substance & 5-Year Disqualification Taint" },
+      {
+        id: "qfzp-overview",
+        title: "1. The 0% Corporate Tax Promise in Free Zones",
+      },
+      {
+        id: "five-conditions",
+        title: "2. The 5 Cumulative Conditions for QFZP",
+      },
+      {
+        id: "qualifying-activities",
+        title: "3. Qualifying Activities vs. Excluded Activities",
+      },
+      {
+        id: "de-minimis-test",
+        title: "4. The De Minimis Rule (5% / AED 5M Cap)",
+      },
+      {
+        id: "economic-substance",
+        title: "5. Economic Substance & 5-Year Disqualification Taint",
+      },
     ],
     keyTakeaways: [
       "Free Zone entities are subject to UAE Corporate Tax, but can enjoy a 0% rate on 'Qualifying Income' if all statutory conditions are met.",
@@ -340,13 +429,37 @@ export const BLOG_POSTS: BlogPostDetail[] = [
           "The executive decisions delineate what constitutes permissible qualifying income versus activities that taint the company's status:",
         ],
         table: {
-          headers: ["Category", "Permissible Activities (0% Rate)", "Excluded Activities (Disqualifying)"],
+          headers: [
+            "Category",
+            "Permissible Activities (0% Rate)",
+            "Excluded Activities (Disqualifying)",
+          ],
           rows: [
-            ["Manufacturing & Processing", "Goods production within designated Free Zones", "Manufacturing of products outside UAE Free Zones"],
-            ["Holding of Assets", "Holding shares, securities, and intellectual property", "Commercial exploitation of immovable property on mainland"],
-            ["Logistics & Ship Ops", "Operating ships, logistics distribution centers", "Direct retail distribution to UAE mainland consumers"],
-            ["Fund Management", "Regulated asset & wealth management services (DIFC/ADGM)", "Unregulated financial advisory services"],
-            ["Headquarter Services", "Treasury, financing, and management services to affiliates", "Banking activities with non-qualifying mainland entities"],
+            [
+              "Manufacturing & Processing",
+              "Goods production within designated Free Zones",
+              "Manufacturing of products outside UAE Free Zones",
+            ],
+            [
+              "Holding of Assets",
+              "Holding shares, securities, and intellectual property",
+              "Commercial exploitation of immovable property on mainland",
+            ],
+            [
+              "Logistics & Ship Ops",
+              "Operating ships, logistics distribution centers",
+              "Direct retail distribution to UAE mainland consumers",
+            ],
+            [
+              "Fund Management",
+              "Regulated asset & wealth management services (DIFC/ADGM)",
+              "Unregulated financial advisory services",
+            ],
+            [
+              "Headquarter Services",
+              "Treasury, financing, and management services to affiliates",
+              "Banking activities with non-qualifying mainland entities",
+            ],
           ],
         },
       },
@@ -371,18 +484,21 @@ export const BLOG_POSTS: BlogPostDetail[] = [
         callout: {
           type: "warning",
           title: "Auditclue QFZP Diagnostic Protocol",
-          text: "We advise Free Zone clients to run quarterly De Minimis and substance simulations before executing contracts with mainland UAE entities to prevent inadvertent disqualification.",
+          text:
+            "We advise Free Zone clients to run quarterly De Minimis and substance simulations before executing contracts with mainland UAE entities to prevent inadvertent disqualification.",
         },
       },
     ],
     faqs: [
       {
         q: "Can a Free Zone company trade with mainland UAE and keep 0% tax?",
-        a: "Only if the transactions fall strictly under the De Minimis threshold (lower of 5% or AED 5M), or qualify under specific exceptions such as wholesale distribution of goods from designated Free Zones.",
+        a:
+          "Only if the transactions fall strictly under the De Minimis threshold (lower of 5% or AED 5M), or qualify under specific exceptions such as wholesale distribution of goods from designated Free Zones.",
       },
       {
         q: "Is annual statutory audit mandatory for a QFZP?",
-        a: "Yes. Having audited financial statements prepared under IFRS is a mandatory statutory condition. Failure to obtain an audit sign-off automatically revokes QFZP status.",
+        a:
+          "Yes. Having audited financial statements prepared under IFRS is a mandatory statutory condition. Failure to obtain an audit sign-off automatically revokes QFZP status.",
       },
     ],
     relatedSlugs: [
@@ -397,7 +513,8 @@ export const BLOG_POSTS: BlogPostDetail[] = [
     categoryColor: "bg-[#FEF3C7]/95 text-[#92400E] border-[#FDE68A]/70",
     badge: "DIGITAL TAX",
     image: "/images/blog/einvoicing-peppol.jpg",
-    title: "UAE E-Invoicing System (EES): Peppol Network Integration & FTA Rollout",
+    title:
+      "UAE E-Invoicing System (EES): Peppol Network Integration & FTA Rollout",
     excerpt:
       "Preparation roadmap for B2B electronic invoice exchange, continuous transaction controls (CTC), data dictionary standards, and ERP connectivity ahead of statutory enforcement.",
     readTime: "4 min read",
@@ -409,11 +526,26 @@ export const BLOG_POSTS: BlogPostDetail[] = [
       credentials: "ERP Certified Architect | Peppol Implementation Consultant",
     },
     tableOfContents: [
-      { id: "ees-overview", title: "1. UAE Electronic Invoicing System (EES) Mandate" },
-      { id: "peppol-framework", title: "2. The Peppol 5-Corner Architecture Explained" },
-      { id: "timeline-phases", title: "3. Statutory Rollout Timeline & Thresholds" },
-      { id: "erp-preparation", title: "4. ERP & Accounting Software Readiness" },
-      { id: "penalties-risks", title: "5. Non-Compliance Risks & Action Items" },
+      {
+        id: "ees-overview",
+        title: "1. UAE Electronic Invoicing System (EES) Mandate",
+      },
+      {
+        id: "peppol-framework",
+        title: "2. The Peppol 5-Corner Architecture Explained",
+      },
+      {
+        id: "timeline-phases",
+        title: "3. Statutory Rollout Timeline & Thresholds",
+      },
+      {
+        id: "erp-preparation",
+        title: "4. ERP & Accounting Software Readiness",
+      },
+      {
+        id: "penalties-risks",
+        title: "5. Non-Compliance Risks & Action Items",
+      },
     ],
     keyTakeaways: [
       "The UAE Ministry of Finance is mandating a nationwide Electronic Invoicing System (EES) for all B2B and B2G transactions.",
@@ -451,12 +583,37 @@ export const BLOG_POSTS: BlogPostDetail[] = [
           "The FTA is implementing e-invoicing in phased waves based on business turnover:",
         ],
         table: {
-          headers: ["Implementation Wave", "Target Business Segment", "Statutory Deadline", "Core Requirement"],
+          headers: [
+            "Implementation Wave",
+            "Target Business Segment",
+            "Statutory Deadline",
+            "Core Requirement",
+          ],
           rows: [
-            ["Pilot Testing", "Large Taxpayers & Pilot Enterprises", "Completed (Q1 2026)", "Sandbox API Testing & ASP Connectivity"],
-            ["Phase 1", "Turnover > AED 50,000,000", "Mid 2026", "Mandatory B2B & B2G e-invoicing"],
-            ["Phase 2", "Turnover > AED 10,000,000", "Early 2027", "Full Peppol network compliance"],
-            ["Phase 3", "All VAT-Registered Businesses", "Late 2027", "Universal adoption across mainland & Free Zones"],
+            [
+              "Pilot Testing",
+              "Large Taxpayers & Pilot Enterprises",
+              "Completed (Q1 2026)",
+              "Sandbox API Testing & ASP Connectivity",
+            ],
+            [
+              "Phase 1",
+              "Turnover > AED 50,000,000",
+              "Mid 2026",
+              "Mandatory B2B & B2G e-invoicing",
+            ],
+            [
+              "Phase 2",
+              "Turnover > AED 10,000,000",
+              "Early 2027",
+              "Full Peppol network compliance",
+            ],
+            [
+              "Phase 3",
+              "All VAT-Registered Businesses",
+              "Late 2027",
+              "Universal adoption across mainland & Free Zones",
+            ],
           ],
         },
       },
@@ -482,18 +639,21 @@ export const BLOG_POSTS: BlogPostDetail[] = [
         callout: {
           type: "tip",
           title: "Auditclue Digital Finance Diagnostic",
-          text: "Our Digital Technology Practice helps businesses calibrate Zoho Books, QuickBooks, and ERP instances with certified Peppol ASPs ahead of your statutory deadline.",
+          text:
+            "Our Digital Technology Practice helps businesses calibrate Zoho Books, QuickBooks, and ERP instances with certified Peppol ASPs ahead of your statutory deadline.",
         },
       },
     ],
     faqs: [
       {
         q: "Will standard PDF invoices sent by email still be valid?",
-        a: "No. Once a business enters its mandatory rollout wave, PDF invoices sent via email will not be legally compliant for tax purposes or input VAT recovery.",
+        a:
+          "No. Once a business enters its mandatory rollout wave, PDF invoices sent via email will not be legally compliant for tax purposes or input VAT recovery.",
       },
       {
         q: "Does e-invoicing apply to Free Zone companies?",
-        a: "Yes. All VAT-registered companies in the UAE—including those established in commercial and financial Free Zones—are subject to the EES mandate.",
+        a:
+          "Yes. All VAT-registered companies in the UAE—including those established in commercial and financial Free Zones—are subject to the EES mandate.",
       },
     ],
     relatedSlugs: [
@@ -508,7 +668,8 @@ export const BLOG_POSTS: BlogPostDetail[] = [
     categoryColor: "bg-[#ECFDF5]/95 text-[#047857] border-[#A7F3D0]/60",
     badge: "AUDIT PROTOCOL",
     image: "/images/blog/statutory-audit.jpg",
-    title: "Annual Statutory Audit Checklist for UAE Mainland & Free Zone Enterprises",
+    title:
+      "Annual Statutory Audit Checklist for UAE Mainland & Free Zone Enterprises",
     excerpt:
       "Key preparation schedules, bank confirmations, inventory physical counts, related party disclosures, and ISA standards mandated for trade license renewals across DMCC, DIFC, DAFZA, and Mainland.",
     readTime: "8 min read",
@@ -520,11 +681,23 @@ export const BLOG_POSTS: BlogPostDetail[] = [
       credentials: "Licensed UAE Ministry of Economy Auditor | Fellow of ICAI",
     },
     tableOfContents: [
-      { id: "statutory-mandate", title: "1. The Statutory Audit Mandate in the UAE" },
-      { id: "free-zone-deadlines", title: "2. Free Zone Authority Filing Deadlines" },
-      { id: "pre-audit-schedules", title: "3. Essential Pre-Audit Preparation Schedules" },
+      {
+        id: "statutory-mandate",
+        title: "1. The Statutory Audit Mandate in the UAE",
+      },
+      {
+        id: "free-zone-deadlines",
+        title: "2. Free Zone Authority Filing Deadlines",
+      },
+      {
+        id: "pre-audit-schedules",
+        title: "3. Essential Pre-Audit Preparation Schedules",
+      },
       { id: "ifrs-requirements", title: "4. Key IFRS Disclosure Requirements" },
-      { id: "audit-workflow", title: "5. Auditclue 10-Day Audit Execution Blueprint" },
+      {
+        id: "audit-workflow",
+        title: "5. Auditclue 10-Day Audit Execution Blueprint",
+      },
     ],
     keyTakeaways: [
       "Major UAE Free Zones (DMCC, DIFC, JAFZA, DAFZA, ADGM) mandate annual submission of IFRS audited accounts for trade license renewal.",
@@ -548,12 +721,37 @@ export const BLOG_POSTS: BlogPostDetail[] = [
           "Different Free Zone licensing authorities impose specific statutory deadlines for uploading audited accounts:",
         ],
         table: {
-          headers: ["Authority / Zone", "Statutory Filing Deadline", "Submission Portal", "Non-Filing Penalty"],
+          headers: [
+            "Authority / Zone",
+            "Statutory Filing Deadline",
+            "Submission Portal",
+            "Non-Filing Penalty",
+          ],
           rows: [
-            ["DMCC (Dubai Multi Commodities Centre)", "Within 90 days of financial year end", "DMCC Member Portal", "Fines up to AED 5,000 & license freeze"],
-            ["DIFC (Dubai International Financial Centre)", "Within 4 months of financial year end", "DIFC Portal", "AED 10,000 fine & operational suspension"],
-            ["DAFZA / JAFZA", "Upon annual trade license renewal", "Dubai Trade Portal", "Blocking of visa issuances & license renewals"],
-            ["ADGM (Abu Dhabi Global Market)", "Within 4-6 months of year end", "ADGM Registration Authority", "Civil penalties & registrar enforcement"],
+            [
+              "DMCC (Dubai Multi Commodities Centre)",
+              "Within 90 days of financial year end",
+              "DMCC Member Portal",
+              "Fines up to AED 5,000 & license freeze",
+            ],
+            [
+              "DIFC (Dubai International Financial Centre)",
+              "Within 4 months of financial year end",
+              "DIFC Portal",
+              "AED 10,000 fine & operational suspension",
+            ],
+            [
+              "DAFZA / JAFZA",
+              "Upon annual trade license renewal",
+              "Dubai Trade Portal",
+              "Blocking of visa issuances & license renewals",
+            ],
+            [
+              "ADGM (Abu Dhabi Global Market)",
+              "Within 4-6 months of year end",
+              "ADGM Registration Authority",
+              "Civil penalties & registrar enforcement",
+            ],
           ],
         },
       },
@@ -595,11 +793,13 @@ export const BLOG_POSTS: BlogPostDetail[] = [
     faqs: [
       {
         q: "Who can sign off on our statutory audit in the UAE?",
-        a: "Only auditors registered with the UAE Ministry of Economy and holding an active public accounting license are legally authorized to sign statutory audit reports.",
+        a:
+          "Only auditors registered with the UAE Ministry of Economy and holding an active public accounting license are legally authorized to sign statutory audit reports.",
       },
       {
         q: "Do banks require audited financial statements for loan renewal?",
-        a: "Yes. All major UAE commercial banks (including FAB, Emirates NBD, ADCB, and Mashreq) require certified IFRS audited financial statements to renew credit facilities, trade finance lines, and bank guarantees.",
+        a:
+          "Yes. All major UAE commercial banks (including FAB, Emirates NBD, ADCB, and Mashreq) require certified IFRS audited financial statements to renew credit facilities, trade finance lines, and bank guarantees.",
       },
     ],
     relatedSlugs: [
@@ -614,7 +814,8 @@ export const BLOG_POSTS: BlogPostDetail[] = [
     categoryColor: "bg-[#FFF1F2]/95 text-[#BE123C] border-[#FECDD3]/60",
     badge: "TAX AUDIT",
     image: "/images/blog/vat-triggers.jpg",
-    title: "Top 7 VAT Audit Triggers by the Federal Tax Authority and How to Protect Your Cashflow",
+    title:
+      "Top 7 VAT Audit Triggers by the Federal Tax Authority and How to Protect Your Cashflow",
     excerpt:
       "Inaccurate input tax apportionment, export documentation deficiencies, delayed voluntary disclosures, and reverse charge mechanism errors that lead to automatic FTA tax assessments.",
     readTime: "6 min read",
@@ -627,9 +828,18 @@ export const BLOG_POSTS: BlogPostDetail[] = [
     },
     tableOfContents: [
       { id: "vat-audit-landscape", title: "1. The FTA VAT Audit Landscape" },
-      { id: "top-seven-triggers", title: "2. The Top 7 FTA VAT Audit Triggers" },
-      { id: "voluntary-disclosure", title: "3. Voluntary Disclosures (Form 211) Strategy" },
-      { id: "customs-reconciliation", title: "4. Box 6 & Box 7 Customs Discrepancies" },
+      {
+        id: "top-seven-triggers",
+        title: "2. The Top 7 FTA VAT Audit Triggers",
+      },
+      {
+        id: "voluntary-disclosure",
+        title: "3. Voluntary Disclosures (Form 211) Strategy",
+      },
+      {
+        id: "customs-reconciliation",
+        title: "4. Box 6 & Box 7 Customs Discrepancies",
+      },
       { id: "defense-roadmap", title: "5. Audit Readiness Defense Protocol" },
     ],
     keyTakeaways: [
@@ -692,18 +902,21 @@ export const BLOG_POSTS: BlogPostDetail[] = [
         callout: {
           type: "important",
           title: "40-Day Statutory Reconsideration Window",
-          text: "If an adverse Tax Assessment or administrative penalty is issued by the FTA, you have exactly 40 business days to file a formal Request for Reconsideration through EmaraTax.",
+          text:
+            "If an adverse Tax Assessment or administrative penalty is issued by the FTA, you have exactly 40 business days to file a formal Request for Reconsideration through EmaraTax.",
         },
       },
     ],
     faqs: [
       {
         q: "What is the penalty for late submission of a VAT return?",
-        a: "AED 1,000 for the first late submission, and AED 2,000 if the late submission is repeated within 24 months, plus late payment interest.",
+        a:
+          "AED 1,000 for the first late submission, and AED 2,000 if the late submission is repeated within 24 months, plus late payment interest.",
       },
       {
         q: "Can we claim input VAT on business meal entertainment?",
-        a: "No. Input VAT on entertainment provided to customers, clients, or employees (outside of routine business meetings) is explicitly blocked from recovery under UAE VAT law.",
+        a:
+          "No. Input VAT on entertainment provided to customers, clients, or employees (outside of routine business meetings) is explicitly blocked from recovery under UAE VAT law.",
       },
     ],
     relatedSlugs: [

@@ -555,15 +555,7 @@ export default function HeroSection() {
                   </form>
                 )}
 
-                <div className="mt-3.5 flex items-center gap-2 border-t border-border pt-2.5 text-xs text-muted">
-                  <LockKeyhole
-                    size={14}
-                    className="shrink-0 text-brand-teal-dark"
-                  />
-                  <p className="text-[11px] leading-tight text-muted">
-                    Strict NDA & AES-256 bank-grade confidentiality
-                  </p>
-                </div>
+               
               </>
             )}
           </div>
